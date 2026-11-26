@@ -1,0 +1,880 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\usepackage[numbers]{natbib}
+\setlength{\bibsep}{3pt plus 0.5pt}
+
+\hypersetup{
+  pdfauthor={Bryan Sanchez},
+  pdftitle={Linear Stability, Exact Mellin Conjugation, and Nonlinear Stability of Singular Self-Similar Profiles in the Generalized Constantin-Lax-Majda Model},
+  pdfkeywords={generalized Constantin-Lax-Majda model; singular self-similar blowup; linear stability spectrum; Mellin transform; weighted Sobolev coercivity; nonlinear stability}
+}
+
+\newtheorem{thm}{Theorem}
+\newtheorem{remark}{Remark}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}{Proposition}[section]
+
+\title{Linear Stability, Exact Mellin Conjugation, and\\
+Nonlinear Stability of Singular Self-Similar Profiles\\
+in the Generalized Constantin--Lax--Majda Model}
+\author{
+  Bryan Sanchez\thanks{E-mail: \texttt{bryansanchez.bas@gmail.com}; ORCID: \href{https://orcid.org/0009-0000-6080-5407}{\texttt{0009-0000-6080-5407}}.}\\
+  \small Independent Researcher
+}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We analyze the generalized Constantin--Lax--Majda equation $\omega_t + a\,u\,\omega_x = u_x\,\omega$, $u_x = H(\omega)$, for $a < 0$, near singular half-line self-similar profiles supported on $X > 1$. Alongside the family $\bar\Omega_{\mathrm{I},a}(X) = -\sin(\pi\mu)(X-1)^{-\mu}\mathbf{1}_{\{X>1\}}$, $\mu = (1-a)^{-1}$, of Huang, Tong, and Wang (Branch~I), we exhibit a second exact family $\bar\Omega_{\mathrm{II},a}(X) = a^{-1}(X-1)^{-1/2}\mathbf{1}_{\{X>1\}}$ for all $a < 0$ (Branch~II) crossing Branch~I transcritically at $a = -1$. For Branch~II perturbations with fixed edge exponent $\frac{1}{2}$, pinning edge stagnation ($c_l = 2 - V_G$) and choosing the vorticity-scaling parameter $c_\omega(\tau)$ to preserve $G(-\infty,\tau) = 0$ eliminates the distributional $\delta(X-1)$ defect on $\mathbb{R}$. Under this edge-pinning scaling, an explicit two-Gamma Mellin multiplier conjugates the Branch~II linearization to $-2\partial_z - e^{-z/2}$, yielding explicit contraction semigroups and exact spectrum $\{\operatorname{Re}\lambda \le -2\sigma\}$ on slit-plane Hardy spaces $\mathcal{H}_{\sigma,a}$ for $a \in (-3,0)$ in the pole-free $(\sigma,a)$ range. Without analyticity, we prove weighted $H^2 \cap H^3$ coercivity and, within the fixed edge-exponent $\frac{1}{2}$ perturbation class, small-data global existence, uniqueness (with $G \in L^2_{\mathrm{loc}}([0,\infty); L^2_{7/8}(\mathbb{R}))$), exponential stability, and distributional finite-time blowup for Branch~II on $a \in [-2,0)$ (hence Branch~I at $a = -1$), plus weighted $H^1$ coercivity for the Branch~I edge-pinning linearization on $[-1, 0)$. Numerical spectra and dynamic-rescaling simulations identify the $L^2_{\mathrm{loc}}$-integrability threshold at $a = -1$ governing branch selection for free-exponent data.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 35B44, 35B35, 35C06, 35P05, 35Q35, 47D06.\\
+\textbf{Keywords:} generalized Constantin--Lax--Majda model; singular self-similar blowup; linear stability spectrum; Mellin transform; weighted Sobolev coercivity; nonlinear stability.
+
+%% ============================================================================
+\section{Introduction}\label{sec:intro}
+%% ============================================================================
+
+The generalized Constantin--Lax--Majda (gCLM) equation~\cite{ConstantinLaxMajda1985,DeGregorio1990,DeGregorio1996,OkamotoSakajoWunsch2008},
+\begin{equation}\label{eq:gclm}
+\omega_t + a\,u\,\omega_x = u_x\,\omega, \quad u_x = H(\omega)(x) := \frac{1}{\pi}\mathrm{P.V.}\int_{\mathbb{R}} \frac{\omega(y)}{x-y}\,dy, \quad u(x,t) = \int_0^x H(\omega)(y,t)\,dy,
+\end{equation}
+serves as a canonical one-dimensional laboratory for the competition between vortex stretching ($u_x\omega$) and advection ($a u \omega_x$) in incompressible fluid blowup, alongside nonlocal transport models~\cite{CordobaCordobaFontelos2005,CastroCordoba2010} and the one-dimensional Hou--Luo model of axisymmetric three-dimensional Euler flow~\cite{LuoHou2014PNAS,LuoHou2014MMS,ChoiKiselevYao2015,ChoiHouKiselevLuoSverakYao2017,ChenHouHuang2022HL,HuangQinWangWei2025}. While finite-time self-similar blowup and stability from \emph{smooth odd} profiles for $a \ge 0$ (as well as smooth branches for $a < 0$ and the De Gregorio case $a = 1$) have been extensively analyzed via computer-assisted, variational, and spectral methods~\cite{JiaStewartSverak2019,Chen2020gCLMdiss,LeiLiuRen2020,ElgindiJeong2020,Elgindi2021,ChenHouHuang2021DG,LushnikovSilantyevSiegel2021,HuangQinWangWei2024,Xu2026spectral,Xu2026essential}, the strongly advective regime $a < 0$ exhibits a distinct mechanism: \emph{singular half-line self-similar profiles} supported on $X > 1$ with an algebraic edge singularity $(X-1)^{-\beta}\mathbf{1}_{\{X>1\}}$, closely paralleling the singular one-dimensional Hou--Luo blowup profile of Chen, Huang, and Li~\cite{ChenHuangLi2026}.
+
+In a recent paper, Huang, Tong, and Wang~\cite{HuangTongWang2026} constructed the explicit singular outer self-similar family for all $a < 0$ (which we term \emph{Branch~I}),
+\begin{equation}\label{eq:branch1}
+\bar\Omega_{\mathrm{I},a}(X) = -\sin(\pi\mu)(X-1)^{-\mu}\mathbf{1}_{\{X>1\}}, \quad \mu = \frac{1}{1-a}\in(0,1), \quad (\bar c_{l,\mathrm{I}}, \bar c_{\omega,\mathrm{I}}, \gamma_{\mathrm{I}}) = (1-a,\,-1,\,1-a),
+\end{equation}
+and proved convergence to the singular outer profile at $a = 0$. However, \cite{HuangTongWang2026} did not determine the linear stability spectra across $a < 0$, did not analyze the Mellin operator structure, and did not establish nonlinear stability of the singular $a < 0$ branch. Likewise, recent spectral studies~\cite{Xu2026spectral,Xu2026essential} treat smooth odd collapse profiles for $a \ge 0$.
+
+In a companion preprint~\cite{Sanchez2026HL}, the author analyzes the singular self-similar profile of the one-dimensional Hou--Luo model~\cite{ChenHuangLi2026} via a Mellin--Gamma conjugation to $-2\partial_z - e^{-z/2}$, where the vorticity profile coincides (up to sign) with the $a = -1$ member of the Branch~II family introduced below. The present generalized Constantin--Lax--Majda problem differs structurally in several respects: it spans a continuous parameter family $a < 0$ hosting two competing singular branches that exchange stability transcritically at $a = -1$; the Branch~II conjugation requires an $a$-dependent two-Gamma multiplier with a pole threshold at $a = -3$; the independent vorticity-scaling parameter $c_\omega(\tau)$ preserves $G(-\infty,\tau) = 0$ alongside edge-stagnation pinning $A(1,\tau) = 0$, avoiding edge analyticity while eliminating the distributional $\delta(X-1)$ defect globally on $\mathbb{R}$ (without the coupled scaling constraint of the Hou--Luo system); Branch~I admits weighted $H^1$ coercivity on $[-1, 0)$; and dynamic-rescaling simulations expose an $L^2_{\mathrm{loc}}$-integrability boundary at $a = -1$ governing branch selection.
+
+The main contributions of this work are threefold. First, at the critical threshold $a = -1$, Branch~I coincides with a second singular family with fixed exponent $\beta = \frac{1}{2}$ (Branch~II),
+\begin{equation}\label{eq:branch2}
+\bar\Omega_{\mathrm{II},a}(X) = \frac{1}{a}(X-1)^{-1/2}\mathbf{1}_{\{X>1\}}, \qquad (\bar c_{l,\mathrm{II}}, \bar c_{\omega,\mathrm{II}}, \gamma_{\mathrm{II}}) = (2,\,-1,\,2),
+\end{equation}
+so Theorem~\ref{thm:nonlinear} establishes a finite-regularity weighted-Sobolev proof of nonlinear stability and distributional finite-time blowup for the singular profile of~\cite{HuangTongWang2026} at $a = -1$ within the fixed edge-exponent $\frac{1}{2}$ perturbation class. Second, across the entire interval $a \in [-2, 0)$, the fixed-singularity class $\Omega \sim a^{-1}(X-1)^{-1/2}\mathbf{1}_{\{X>1\}}$ forms a nonlinearly invariant weighted-Sobolev manifold (analogous in spirit to fixed-H\"older-cusp or symmetry-constrained blowup manifolds in~\cite{Elgindi2021,ChenHouHuang2021DG}), while the direct numerical simulations of Section~\ref{sec:dns} locate the sharp $L^2_{\mathrm{loc}}$-integrability boundary at $a = -1$ separating fixed-exponent and free-exponent regularized evolution. Third, our analysis combines three analytical ingredients for nonlocal half-line singular profiles: an edge-pinning reduction that preserves $G(-\infty,\tau) = 0$ alongside the edge-stagnation condition eliminating the $\delta(X-1)$ distributional defect globally on $\mathbb{R}$ for Branch~II, an $a$-dependent two-Gamma Mellin conjugation to damped transport, and a Mellin-compatible weighted viscous regularizer that closes vanishing-viscosity existence without analyticity.
+
+The paper is organized as follows. In Section~\ref{sec:setup}, we derive the dynamic-rescaling formulation, record the characteristic geometry of Branches~I and~II, introduce the edge-stagnation, unit-slope, and edge-pinning scalings, and verify global conservative distributional validity on $\mathbb{R}$ with zero $\delta(X-1)$ defect for Branch~II (Proposition~\ref{prop:weak_form}). Section~\ref{sec:spectra} classifies the open-strip zeros of the Branch~I Mellin symbol $c_a(s)$, exhibits the exact transcritical partner eigenmodes $\lambda_{\mathrm{I},*}(a) = -(1+a)$ and $\lambda_{\mathrm{II},*}(a) = 1+a$ (Proposition~\ref{prop:zeros}), and presents numerical linear stability spectra, mesh-refinement tables, and weighted semigroup norm estimates across $a \in [-2.5, -0.1]$. Section~\ref{sec:thm1} establishes the exact two-Gamma Mellin conjugation of the edge-pinning operator $M_c$ to $-2\partial_z - e^{-z/2}$ and computes its exact spectrum $\{\operatorname{Re}\lambda \le -2\sigma\}$ on the slit-plane analytic Hardy spaces $\mathcal{H}_{\sigma,a}$ for $a \in (-3, 0)$ (Theorem~\ref{thm:conjugation}). Section~\ref{sec:coercivity} bypasses analyticity by proving rational-polynomial Plancherel coercivity for $M_c$ in $H^2_{\sigma_-} \cap H^3_{5/8}$ across all $a \in [-2, 0)$ (Theorem~\ref{thm:sobolev_coerc}) together with far-field and $L^\infty$ nonlocal bounds (Lemmas~\ref{lem:mellin} and~\ref{lem:farfield}). Section~\ref{sec:nonlinear} and Appendix~\ref{app:lwp} close the nonlinear bootstrap in the weighted Sobolev space $\mathcal{X}_{\mathrm{gCLM}}$, proving small-data global existence, uniqueness (in the class with $G \in L^2_{\mathrm{loc}}([0,\infty); L^2_{7/8}(\mathbb{R}))$), exponential stability, and distributional finite-time blowup (Theorem~\ref{thm:nonlinear}), while Remark~\ref{rem:space_exclusion} clarifies why the growing power-law mode $(X-1)^{-(1+a)/2}$ ($-1 < a < 0$) lies outside $\mathcal{X}_{\mathrm{gCLM}}$. Section~\ref{sec:branch1_thm4} proves weighted $H^1_{\sigma_-} \cap H^1_{\sigma_+}$ coercivity for the edge-pinning linearization of Huang--Tong--Wang's Branch~I across all $a \in [-1, 0)$ (Theorem~\ref{thm:branch1_h1}). Section~\ref{sec:dns} reports nonlinear dynamic-rescaling simulations that reveal the $L^2_{\mathrm{loc}}$-criticality selection mechanism across $a = -1$, and Section~\ref{sec:lean_open} concludes with open problems.
+
+%% ============================================================================
+\section{Singular self-similar profiles and dynamic-rescaling formulation}\label{sec:setup}
+%% ============================================================================
+
+Introducing dynamic-rescaling variables $\omega(x,t) = C_\omega(\tau)^{-1}\Omega(C_l(\tau)x, \tau)$ with $\tau'(t) = C_\omega(\tau)^{-1}$, $C_\omega(\tau) = \exp\int_0^\tau c_\omega(s)\,ds$, and $C_l(\tau) = \exp\int_0^\tau c_l(s)\,ds$, equation~\eqref{eq:gclm} becomes
+\begin{equation}\label{eq:gclm_dyn}
+\Omega_\tau + A\,\Omega_X = (c_\omega + U_X)\,\Omega, \qquad A(X,\tau) := c_l(\tau) X + a\,U(X,\tau), \qquad U_X = H(\Omega), \qquad U(0,\tau) = 0.
+\end{equation}
+
+\subsection{Two exact half-line singular families}
+Using the exact half-line Hilbert transform identity (valid for $\mu \in (0,1)$):
+\begin{equation}\label{eq:halfline_H}
+H\big[(X-1)^{-\mu}\mathbf{1}_{\{X>1\}}\big](X) =
+\begin{cases}
+-\cot(\pi\mu)\,(X-1)^{-\mu}, & X > 1, \\
+-\csc(\pi\mu)\,(1-X)^{-\mu}, & X < 1,
+\end{cases}
+\end{equation}
+direct substitution into~\eqref{eq:gclm_dyn} verifies two exact steady-state families for every $a < 0$.
+
+\paragraph{Branch~I (Huang, Tong, and Wang~\cite{HuangTongWang2026}, Theorem~3).}
+With $\mu = \frac{1}{1-a} \in (0,1)$ and $\kappa := -\cos(\pi\mu)$,
+\begin{align}
+\bar\Omega_{\mathrm{I},a}(X) &= -\sin(\pi\mu)(X-1)^{-\mu}\mathbf{1}_{\{X>1\}}, \qquad
+(\bar U_{\mathrm{I},a})_X(X) =
+\begin{cases}
++\cos(\pi\mu)(X-1)^{-\mu}, & X > 1, \\
+(1-X)^{-\mu}, & X < 1,
+\end{cases} \nonumber\\
+\bar A_{\mathrm{I},a}(1+v) &= (1-a)\big(v + \kappa\,v^{1-\mu}\big) = (1-a)\big(v - \cos(\pi\mu)\,v^{1-\mu}\big) \qquad (v > 0), \label{eq:branch1_A}
+\end{align}
+with $(\bar c_{l,\mathrm{I}}, \bar c_{\omega,\mathrm{I}}, \gamma_{\mathrm{I}}) = (1-a, -1, 1-a)$, $H(\bar\Omega_{\mathrm{I},a})(0) = 1$, and $\bar U_{\mathrm{I},a}(1) = (1-\mu)^{-1} = -\frac{1-a}{a}$. The characteristic flow of $\bar A_{\mathrm{I},a}$ undergoes a geometric bifurcation at $a = -1$ ($\mu = \frac{1}{2}$, $\cos(\pi\mu) = 0$):
+\begin{itemize}
+  \item \emph{$-1 < a < 0$ ($\mu \in (\frac{1}{2},1)$, $\kappa > 0$):} strictly outgoing $\bar A_{\mathrm{I},a} > 0$ on $(1,\infty)$ with \emph{finite-time inflow} from the edge $X = 1$. In the exact characteristic variable $\zeta := \ln(1 + v^\mu/\kappa) \in [0,\infty)$, background transport is constant $-\partial_\zeta$.
+  \item \emph{$a = -1$ ($\mu = \frac{1}{2}$, $\kappa = 0$):} logarithmic inflow $\bar A_{\mathrm{I},-1}(1+v) = 2v$, giving $-2\partial_z$ in $z = \ln v \in \mathbb{R}$.
+  \item \emph{$a < -1$ ($\mu \in (0,\frac{1}{2})$, $\kappa < 0$):} an \emph{interior repelling stagnation point} at $X_* = 1 + (\cos\pi\mu)^{1/\mu} > 1$, with $\bar A_{\mathrm{I},a} < 0$ on $(1, X_*)$ (outflow into the edge $X = 1$) and $\bar A_{\mathrm{I},a} > 0$ on $(X_*, \infty)$.
+\end{itemize}
+
+\paragraph{Branch~II (fixed-exponent $\beta = \frac{1}{2}$ family for all $a < 0$).}
+Setting $\mu = \frac{1}{2}$ in~\eqref{eq:halfline_H} makes $H[(X-1)^{-1/2}\mathbf{1}_{\{X>1\}}] \equiv 0$ identically on $X > 1$, decoupling the bulk stretching balance from $a$:
+\begin{align}
+\bar\Omega_{\mathrm{II},a}(X) &= \frac{1}{a}(X-1)^{-1/2}\mathbf{1}_{\{X>1\}}, &
+(\bar U_{\mathrm{II},a})_X(X) &= -\frac{1}{a}(1-X)^{-1/2}\mathbf{1}_{\{X<1\}}, \nonumber\\
+\bar U_{\mathrm{II},a}(1+v) &= -\frac{2}{a} \quad (v \ge 0), &
+\bar A_{\mathrm{II},a}(1+v) &= 2v > 0 \quad (v > 0), \label{eq:branch2_A}
+\end{align}
+with $(\bar c_{l,\mathrm{II}}, \bar c_{\omega,\mathrm{II}}, \gamma_{\mathrm{II}}) = (2, -1, 2)$ and $H(\bar\Omega_{\mathrm{II},a})(0) = -1/a$ for every $a < 0$. At $a = -1$, $\bar\Omega_{\mathrm{I},-1} \equiv \bar\Omega_{\mathrm{II},-1}$. Notice that $|a|\bar\Omega_{\mathrm{II},a}(X) = -(X-1)^{-1/2}\mathbf{1}_{\{X>1\}}$ recovers (up to sign) the singular one-dimensional Hou--Luo vorticity profile of~\cite{ChenHuangLi2026}.
+
+\subsection{Function spaces, perturbation system, and scaling choices}
+For functions on $(0,\infty)$, define the half-line Hilbert transform
+\[
+(H_+ f)(v) := \frac{1}{\pi}\mathrm{P.V.}\int_0^\infty \frac{f(v')}{v - v'}\,dv' \qquad (v > 0),
+\]
+so that $H[f(\cdot - 1)\mathbf{1}_{\{X>1\}}](1+v) = (H_+ f)(v)$. On $z = \ln v \in \mathbb{R}$, we adopt the Mellin--Laplace transform $\widehat{f}(s) := \int_{\mathbb{R}} e^{-sz}f(z)\,dz$, weighted space $L^2_\sigma(\mathbb{R})$ with norm
+\[
+\|f\|_{L^2_\sigma(\mathbb{R})}^2 := \int_{\mathbb{R}} e^{-2\sigma z}|f(z)|^2\,dz = \frac{1}{2\pi}\int_{\mathbb{R}} |\widehat{f}(\sigma+i\xi)|^2\,d\xi,
+\]
+and fractional weighted Sobolev spaces $H^s_\sigma(\mathbb{R})$ ($s \ge 0$) with norm
+\begin{equation}\label{eq:Hs_sigma_def}
+\|f\|_{H^s_\sigma(\mathbb{R})}^2 := \frac{1}{2\pi}\int_{\mathbb{R}} (1+\xi^2)^s |\widehat{f}(\sigma+i\xi)|^2\,d\xi.
+\end{equation}
+Because $\widehat{\partial_z^j f}(\sigma+i\xi) = (\sigma+i\xi)^j\widehat{f}(\sigma+i\xi)$, the norm~\eqref{eq:Hs_sigma_def} is equivalent to $\big(\sum_{j=0}^k\|\partial_z^j f\|_{L^2_\sigma(\mathbb{R})}^2\big)^{1/2}$ for every integer $k \in \mathbb{N}_0$.
+
+Consider support-interior perturbations of $\bar\Omega_{\mathrm{II},a}$ (and hence $\bar\Omega_{\mathrm{I},-1}$ at $a = -1$) on $X = 1 + v = 1 + e^z > 1$:
+\[
+\Omega(1+e^z,\tau) = \bar\Omega_{\mathrm{II},a}(1+e^z)\big(1 + G(z,\tau)\big)\mathbf{1}_{\{X>1\}}, \qquad g(1+v,\tau) := \frac{1}{a}v^{-1/2}G(\ln v,\tau).
+\]
+Define on $z \in \mathbb{R}$ (with $v = e^z$):
+\begin{align*}
+\widetilde{H}[G](z) &:= H_+\big[(\cdot)^{-1/2}G(\ln(\cdot))\big](e^z) = \frac{1}{\pi}\mathrm{P.V.}\int_0^\infty \frac{(v')^{-1/2}G(\ln v')}{e^z - v'}\,dv', \\
+\widetilde{Q}[G](z) &:= \int_{-\infty}^z e^{z'-z}\widetilde{H}[G](z')\,dz', \qquad
+\widetilde{H}_{\mathrm{edge}}[G] := \lim_{z\to-\infty}\widetilde{H}[G](z) = -\frac{1}{\pi}\widehat{G}\!\left(\tfrac{1}{2}\right), \\
+V_G &:= a\,\delta U(1) = -\frac{1}{\pi}\int_{\mathbb{R}} e^{z/2}\ln(1+e^{-z})G(z)\,dz.
+\end{align*}
+Imposing \emph{edge-stagnation pinning} $A(1,\tau) = c_l(\tau) + a U(1,\tau) \equiv 0$, i.e., $c_l(\tau) = 2 - V_G(\tau)$, yields $A(1+v,\tau) = v(2 + \widetilde{Q}[G] - V_G)$, eliminating the singular $(X-1)^{-3/2}$ drift identically. Writing $\delta c_\omega := c_\omega + 1$,~\eqref{eq:gclm_dyn} on $X > 1$ reduces exactly to
+\begin{equation}\label{eq:gclm_pert_gen}
+G_\tau + \big(2 + \widetilde{Q}[G] - V_G\big)\partial_z G = \Big(\delta c_\omega - \tfrac{1}{2}V_G + \frac{1}{a}\widetilde{H}[G] + \frac{1}{2}\widetilde{Q}[G]\Big)(1 + G).
+\end{equation}
+Three natural choices of the free vorticity-scaling parameter $c_\omega(\tau)$ arise:
+\begin{enumerate}
+  \item \emph{Edge-stagnation scaling} ($\delta c_\omega = +\frac{1}{2}V_G$, i.e., $c_\omega = -\frac{1}{2}c_l$ for Branch~II, or $c_\omega = -\mu c_l$ for Branch~I): gives the bulk linearization $M_{\mathrm{II},a}^{\mathrm{bulk}} = -2\partial_z + \frac{1}{a}\widetilde{H} + \frac{1}{2}\widetilde{Q}$ (and $M_{\mathrm{I},a}^{\mathrm{bulk}}$ in Section~\ref{sec:spectra}), with amplitude mode $G \equiv 1$ in the kernel.
+  \item \emph{Unit-slope scaling} ($L_0[g] := -\frac{1}{\pi}\int_1^\infty \frac{g(X)}{X}\,dX = 0$): preserves $H(\Omega)(0,\tau) = H(\bar\Omega)(0)$. For Branch~I, $H(\bar\Omega_{\mathrm{I},a})(0) = 1$, so this recovers the unit-slope normalization $H(\Omega)(0,\tau) = 1$ of~\cite{HuangTongWang2026}. For Branch~II, $H(\bar\Omega_{\mathrm{II},a})(0) = -1/a$, so preserving $H(\Omega)(0,\tau) = 1$ corresponds to rescaling $\bar\Omega_{\mathrm{II},a}$ by $|a|$ to $-(X-1)^{-1/2}\mathbf{1}_{\{X>1\}}$ with $(c_l, c_\omega) = (-2a, a)$ and unchanged $\gamma = 2$.
+  \item \emph{Edge-pinning scaling:} choosing
+  \begin{equation}\label{eq:edge_pin}
+  c_l(\tau) = 2 - V_G(\tau), \qquad c_\omega(\tau) = -\frac{1}{2}c_l(\tau) - \left(\frac{1}{a} + \frac{1}{2}\right)\widetilde{H}_{\mathrm{edge}}[G]
+  \end{equation}
+  gives $\delta c_\omega - \frac{1}{2}V_G = -(\frac{1}{a} + \frac{1}{2})\widetilde{H}_{\mathrm{edge}}[G]$, cancelling the edge trace $\lim_{z\to-\infty}(\frac{1}{a}\widetilde{H}[G] + \frac{1}{2}\widetilde{Q}[G])$ identically and yielding the exact nonlinear edge-pinning PDE
+  \begin{equation}\label{eq:nonlin_edge_pin}
+  G_\tau + \big(2 + \widetilde{Q}[G] - V_G\big)\partial_z G = \Big(\frac{1}{a}\widetilde{H}_0[G] + \frac{1}{2}\widetilde{Q}_0[G]\Big)(1 + G),
+  \end{equation}
+  where
+  \begin{align*}
+  \widetilde{H}_0[G](z) &:= \widetilde{H}[G](z) - \widetilde{H}_{\mathrm{edge}}[G] = \frac{e^z}{\pi}\mathrm{P.V.}\int_0^\infty \frac{(v')^{-3/2}G(\ln v')}{e^z - v'}\,dv', \\
+  \widetilde{Q}_0[G](z) &:= \widetilde{Q}[G](z) - \widetilde{H}_{\mathrm{edge}}[G] = \int_{-\infty}^z e^{z'-z}\widetilde{H}_0[G](z')\,dz'.
+  \end{align*}
+  Its linearization around $G = 0$ is $M_c := -2\partial_z + \frac{1}{a}\widetilde{H}_0 + \frac{1}{2}\widetilde{Q}_0$, which coincides with $M_{\mathrm{II},a}^{\mathrm{bulk}}$ at $a = -2$ and differs by the constant $(\frac{1}{a} + \frac{1}{2})\widetilde{H}_{\mathrm{edge}}[G]$ for $a \ne -2$.
+\end{enumerate}
+
+\begin{prop}[Global conservative distributional validity on $\mathbb{R}$]\label{prop:weak_form}
+Let $G \in C([0,T); H^1_{\sigma_-}(\mathbb{R})\cap H^2_{5/8}(\mathbb{R})) \cap L^\infty([0,T); \mathcal{X}_{\mathrm{gCLM}})$ be a solution of~\eqref{eq:nonlin_edge_pin} (with $\mathcal{X}_{\mathrm{gCLM}}$ as in Theorem~\ref{thm:nonlinear}). Then $\Omega(X,\tau) := \frac{1}{a}(X-1)^{-1/2}(1+G(\ln(X-1),\tau))\mathbf{1}_{\{X>1\}}$ is a global distributional solution on $\mathbb{R}$ of the conservative weak form of~\eqref{eq:gclm_dyn},
+\[
+\Omega_\tau + \partial_X(A\,\Omega) = \big(c_\omega + c_l + (1+a)U_X\big)\,\Omega,
+\]
+with zero $\delta(X-1)$ defect.
+\end{prop}
+\begin{proof}
+Since $A_X = c_l + a U_X$, the smooth-interior equation~\eqref{eq:gclm_dyn} on $X > 1$ is equivalent to the conservative identity above. Because $G \in H^3_{5/8}(\mathbb{R})$ implies $\lim_{z\to-\infty}G(z,\tau) = 0$, while $A(1+v,\tau) = v(2 + \widetilde{Q}[G] - V_G) = O(v)$ and $U_X(1+v,\tau) = \frac{1}{a}\widetilde{H}[G](\ln v) \in L^\infty((0,\infty))$ (Lemma~\ref{lem:farfield}), the edge flux obeys $A(1+v,\tau)\Omega(1+v,\tau) = O(v^{1/2}) \to 0$ as $v \to 0^+$ and $(1+a)U_X\Omega \in L^1_{\mathrm{loc}}(\mathbb{R})$. Testing against any $\varphi \in C_c^\infty(\mathbb{R})$ and integrating $\int_1^\infty \partial_X(A\Omega)\varphi\,dX = -\int_1^\infty A\Omega\,\varphi_X\,dX$ produces zero boundary contribution at $X = 1$.
+\end{proof}
+
+%% ============================================================================
+\section{Linearized spectra and exact power-law modes}\label{sec:spectra}
+%% ============================================================================
+
+For Branch~I~\eqref{eq:branch1}, writing $\Omega(1+v,\tau) = \bar\Omega_{\mathrm{I},a}(1+v)(1+G(1+v,\tau))$ and $g(v) = -\sin(\pi\mu)v^{-\mu}G(1+v)$, the edge-stagnation linearization ($c_\omega = -\mu c_l$) takes the form
+\[
+M_{\mathrm{I},a}^{\mathrm{bulk}} G(1+v) = -\bar A_{\mathrm{I},a}(1+v)\partial_v G + (H_+ g)(v) - (1-\mu)Q_+[g](v),
+\]
+where $Q_+[g](v) := v^{-1}\int_0^v (H_+ g)(y)\,dy$.
+Substituting $G(z) = e^{(\mu-s)z} = v^{\mu-s}$ ($0 < \operatorname{Re} s < 1$) and using~\eqref{eq:halfline_H} gives $(H_+ g)(v) = \sin(\pi\mu)\cot(\pi s)v^{-s}$, $Q_+[g](v) = \frac{\sin(\pi\mu)\cot(\pi s)}{1-s}v^{-s}$, and hence the exact two-term action
+\begin{equation}\label{eq:MI_action}
+M_{\mathrm{I},a}^{\mathrm{bulk}}\big(e^{(\mu-s)z}\big) = -(1-a)(\mu-s)\,e^{(\mu-s)z} + c_a(s)\,e^{-sz},
+\end{equation}
+with the Branch~I Mellin shift symbol
+\begin{equation}\label{eq:ca_symbol}
+c_a(s) = (\mu - s)\!\left[\frac{\cos(\pi\mu)}{\mu} + \frac{\sin(\pi\mu)\cot(\pi s)}{1 - s}\right].
+\end{equation}
+Similarly, applying the Branch~II edge-stagnation operator $M_{\mathrm{II},a}^{\mathrm{bulk}} = -2\partial_z + \frac{1}{a}\widetilde{H} + \frac{1}{2}\widetilde{Q}$ to $G(z) = e^{rz}$ in the strip $-\frac{1}{2} < \operatorname{Re} r < \frac{1}{2}$ (and, by Lemma~\ref{lem:mellin}, applying the edge-pinning operator $M_c$ in the strip $\frac{1}{2} < \operatorname{Re} r < \frac{3}{2}$) yields
+\begin{equation}\label{eq:MII_action}
+M_{\mathrm{II},a}^{\mathrm{bulk}}\big(e^{rz}\big) = -2r\,e^{rz} + \tilde c_{\mathrm{II},a}(r)\,e^{(r-1/2)z}, \qquad \tilde c_{\mathrm{II},a}(r) := -\frac{2r+1+a}{a(2r+1)}\tan(\pi r).
+\end{equation}
+Whenever the shift symbol vanishes ($c_a(s) = 0$ or $\tilde c_{\mathrm{II},a}(r) = 0$), the shifted power drops out identically, producing an exact power-law eigenfunction with eigenvalue $-(1-a)(\mu-s)$ or $-2r$.
+
+\begin{prop}[Open-strip zero structure of $c_a(s)$ and exact partner eigenmodes]\label{prop:zeros}
+For every $a < 0$ ($\mu = (1-a)^{-1} \in (0,1)$), $c_a(s)$ has no non-real roots in the open strip $0 < \operatorname{Re} s < 1$, and its only real roots in $(0,1)$ are
+\begin{align*}
+s_1 &= \mu \qquad (\text{amplitude mode } G(z) \equiv 1,\ \lambda = 0), \\
+s_2 &= 1 - \mu \qquad \big(G_{\mathrm{I},*}(z) = e^{\frac{1+a}{1-a}z} = (X-1)^{\frac{1+a}{1-a}},\ \lambda_{\mathrm{I},*}(a) = -(1+a)\big).
+\end{align*}
+Likewise, for Branch~II, the symbol $\tilde c_{\mathrm{II},a}(r)$ in~\eqref{eq:MII_action} has the exact partner root $r_* = -\frac{1+a}{2}$, yielding the eigenmode $G_{\mathrm{II},*}(z) = e^{-\frac{1+a}{2}z} = (X-1)^{-\frac{1+a}{2}}$ with exact eigenvalue $\lambda_{\mathrm{II},*}(a) = 1 + a$ for $a \in (-2, 0)$ in edge-stagnation scaling ($-\frac{1}{2} < r_* < \frac{1}{2}$) and for $a \in (-4, -2)$ in edge-pinning scaling ($\frac{1}{2} < r_* < \frac{3}{2}$, colliding as a double root at $a = -3$ with the $a$-independent root $r = 1$, $G(z) = X - 1$, $\lambda = -2$). At $a = -2$, the simple pole of $\tan(\pi r)$ cancels the zero at $r = \frac{1}{2}$, giving $\lim_{r\to 1/2}\tilde c_{\mathrm{II},-2}(r) = -\frac{1}{2\pi} \ne 0$.
+\end{prop}
+\begin{proof}
+For $s = \sigma + i\xi$ with $\sigma \in (0,1)$ and $\xi \ne 0$, write
+\[
+\frac{\cot(\pi s)}{1-s} = \frac{((1-\sigma)+i\xi)(\sin 2\pi\sigma - i\sinh 2\pi\xi)}{((1-\sigma)^2+\xi^2)(\cosh 2\pi\xi - \cos 2\pi\sigma)}.
+\]
+Its imaginary part is proportional to $\xi\sin(2\pi\sigma) - (1-\sigma)\sinh(2\pi\xi)$. Using $|\sin 2\pi\sigma| \le 2\pi(1-\sigma)$ on $\sigma \in [\frac{1}{2},1)$, $|\sin 2\pi\sigma| \le 1 < \pi \le 2\pi(1-\sigma)$ on $\sigma \in (0,\frac{1}{2}]$, and $\sinh(2\pi\xi)/\xi > 2\pi$ for $\xi \ne 0$, we obtain $(1-\sigma)|\sinh 2\pi\xi| > |\xi|\,|\sin 2\pi\sigma|$ everywhere on $\sigma \in (0,1)$, $\xi \ne 0$. Hence $\operatorname{Im}[\cot(\pi s)/(1-s)] \ne 0$ for all non-real $s$ in $0 < \operatorname{Re} s < 1$, so $c_a(s)$ has no non-real zeros there. On the real interval $(0,1)$, $\cot(\pi s)/(1-s)$ is strictly decreasing from $+\infty$ to $-\infty$ and equals $-\cot(\pi\mu)/\mu$ uniquely at $s = 1 - \mu$ (since $\cot(\pi(1-\mu)) = -\cot(\pi\mu)$ and $1-(1-\mu) = \mu$). Substituting $s_2 = 1 - \mu$ into~\eqref{eq:MI_action} gives $G_{\mathrm{I},*}(z) = e^{(2\mu - 1)z} = (X-1)^{(1+a)/(1-a)}$ with eigenvalue $-(1-a)(2\mu - 1) = -(1+a)$. Notice that for $a < -1$, $G_{\mathrm{I},*}(z) = (X-1)^{-(|a|-1)/(1+|a|)}$ is excluded from $C^1([1,\infty))$ relative perturbations, and the corresponding physical vorticity perturbation $g_{\mathrm{I},*} = \bar\Omega_{\mathrm{I},a} G_{\mathrm{I},*} \sim (X-1)^{-(1-\mu)}$ (with $1-\mu = \frac{|a|}{1+|a|} \in (\frac{1}{2}, 1)$) is a steeper $L^1_{\mathrm{loc}}\setminus L^2_{\mathrm{loc}}$ singularity at $X = 1$. The Branch~II assertion follows directly from~\eqref{eq:MII_action}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_gclm/fig1_gclm_branches_and_spectra.pdf}
+\caption{(a) Transcritical exchange between Branch~I ($\gamma_{\mathrm{I}} = 1-a$, $\lambda_{\mathrm{I},*} = -(1+a)$) and Branch~II ($\gamma_{\mathrm{II}} = 2$, $\lambda_{\mathrm{II},*} = 1+a$) at $a = -1$, with the pole cancellation of $\tilde c_{\mathrm{II},a}$ at $a = -2$ marked by an open circle. (b) Computed leading eigenvalues of Branch~I across $a \in [-2.5, -0.1]$ ($N = 500$, second-order upwind differencing) in edge-stagnation and unit-slope scalings, showing no unstable eigenvalues and matching $\lambda_{\mathrm{I},*}(a) = -(1+a)$ on $-1 < a < 0$.}
+\label{fig:branches_spectra}
+\end{figure}
+
+\subsection{Numerical linear stability spectra}\label{subsec:num_spectra}
+To probe the discrete spectrum of Branch~I across all three characteristic regimes of~\eqref{eq:branch1_A}, we discretize the linearized operator on uniform logarithmic grids $z = \ln(X-1) \in [z_{\min}, z_{\max}]$ for $a \le -1$ and exact characteristic grids $\zeta = \ln(1 + v^\mu/|\cos\pi\mu|) \in [0, \zeta_{\max}]$ for $-1 < a < 0$, using subtraction-form panel-exact Hilbert quadrature (with exact sub-grid edge-tail integration for $Q_+$) and second-order upwind differencing aligned with the local sign of $\bar A_{\mathrm{I},a}$.
+
+Direct steady-state and finite-difference operator checks test the discretization: Branch~I and Branch~II relative steady residuals are $6.5\times 10^{-16}$ and $1.9\times 10^{-16}$, respectively, and the assembled linearized operators agree with finite differences of the raw nonlinear dynamic-rescaling PDE~\eqref{eq:gclm_dyn} to within $9.2\times 10^{-12}$ (edge-stagnation scaling) and $4.3\times 10^{-11}$ (unit-slope scaling) across $a \in [-2.0, -0.2]$. By contrast, unstabilized central differencing generates spurious unstable grid-scale modes ($\lambda_0 = +0.991$ at $a = -1$ with adjacent-node oscillation ratio $\|v_{j+1}-v_j\|_{\ell^2}/\|v_{j+1}+v_j\|_{\ell^2} = 1.83$, and an $O(N)$-divergent edge mode increasing from $+4.78$ at $N=300$ to $+8.59$ at $N=600$ at $a = -0.75$) because the order-zero stretching operator $H_+$ destabilizes zero-group-velocity grid oscillations; second-order upwind differencing removes these artifacts cleanly (reducing the oscillation ratio at $a = -1$ to $0.075$).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Edge-stagnation $\operatorname{Re}\lambda_0$} & \multicolumn{3}{c}{Unit-slope gap $\operatorname{Re}\lambda_1$} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$a$ & Grid & $N=200$ & $N=350$ & $N=500$ & $N=200$ & $N=350$ & $N=500$ \\
+\midrule
+$-2.00$ & $z \in [-14,10]$ & $-0.0143$ & $-0.0143$ & $-0.0143$ & $-1.6714$ & $-1.6704$ & $-1.6693$ \\
+$-1.50$ & $z \in [-14,10]$ & $-0.0235$ & $-0.0244$ & $-0.0248$ & $-1.5091$ & $-1.5049$ & $-1.5028$ \\
+$-1.00$ & $z \in [-14,10]$ & $-0.1104$ & $-0.1153$ & $-0.1174$ & $-1.2739$ & $-1.2708$ & $-1.2696$ \\
+$-0.75$ & $\zeta \in [0,14]$ & $-0.1684$ & $-0.1578$ & $-0.2148$ & $-1.0117$ & $-1.1036$ & $-1.0912$ \\
+$-0.50$ & $\zeta \in [0,14]$ & $-0.4335$ & $-0.4818$ & $-0.4959$ & $-1.0369$ & $-1.0330$ & $-1.0300$ \\
+$-0.25$ & $\zeta \in [0,14]$ & $-0.7411$ & $-0.7476$ & $-0.7508$ & $-1.0233$ & $-1.0240$ & $-1.0242$ \\
+\bottomrule
+\end{tabular}
+\caption{Mesh-refinement convergence of the leading Branch~I eigenvalues using second-order upwind differencing. In every case and both scalings, $\#\{\operatorname{Re}\lambda > 10^{-4}\} = 0$. On $-1 < a < 0$, the exact edge-stagnation eigenvalue is $\lambda_{\mathrm{I},*}(a) = -(1+a)$ ($-0.25$, $-0.50$, $-0.75$).}
+\label{tab:spec_conv}
+\end{table}
+
+Across all tested $a \in [-2.5, -0.1]$ and all grid refinements in Table~\ref{tab:spec_conv}, we observe $\#\{\operatorname{Re}\lambda > 10^{-4}\} = 0$ in both scalings (Figure~\ref{fig:branches_spectra}b). Three features of the computed curves reflect the underlying inflow geometry. First, for $a < -1$ the left endpoint $z_{\min}$ is an outflow boundary, so the constant amplitude mode $G \equiv 1$ ($\lambda = 0$) is nearly preserved in edge-stagnation scaling ($\operatorname{Re}\lambda_0 \in [-0.082, -0.014]$), whereas at $a = -1$ the imposed Dirichlet inflow cutoff $G(z_{\min}) = 0$ excludes $G \equiv 1$ and shifts $\operatorname{Re}\lambda_0$ to $-0.1174$ at $z_{\min} = -14$; varying the domain $[z_{\min}, z_{\max}] \in \{[-10,8], [-14,10], [-18,12]\}$ at $N = 500$ gives $\operatorname{Re}\lambda_0 = -0.1620, -0.1174, -0.0913$, confirming a logarithmic $O(1/|z_{\min}|)$ cutoff shift toward $0$. Second, on $-1 < a < 0$ the characteristic grid enforces the exact physical inflow condition $G(\zeta = 0) = 0$ at $X = 1$, leaving $\lambda_{\mathrm{I},*}(a) = -(1+a)$ as the leading edge-stagnation eigenvalue. Because $G_{\mathrm{I},*}(\zeta) \sim \zeta^{1+a}$ becomes steep at $\zeta = 0$ as $a \to -1^+$, finite-grid convergence is slower near $a = -0.9$ ($-0.0624$ vs.\ $-0.1000$ at $N = 500$) and $a = -0.75$ ($-0.2148$ vs.\ $-0.2500$), while at $a = -0.5$ refining to $N = 700$ gives $-0.50004$. Third, projecting out the amplitude mode via unit-slope scaling opens a uniform spectral gap $\operatorname{Re}\lambda_1 \in [-1.09, -1.02]$ across $-1 < a < 0$ and $\operatorname{Re}\lambda_1 \in [-1.67, -1.27]$ for $a \in [-2.5, -1.0]$. Consistent with this gap, on the characteristic grid $\zeta \in [0, 12]$ with $N = 300$, the computed $(N-1)$-dimensional restricted semigroup operator norm of the unit-slope discretization $M_{\mathrm{I},a}^{\mathrm{unit}}$ on $\ker L_0$ in the weighted norm $\|G\|_{L^2_{1/2}(d\zeta)}^2 := \int_0^{\zeta_{\max}} e^{-\zeta}|G(\zeta)|^2\,d\zeta$ satisfies $\|e^{\tau M_{\mathrm{I},a}^{\mathrm{unit}}}|_{\ker L_0}\|_{L^2_{1/2}(d\zeta)} e^{\tau/2} \le 0.99985 < 1$ for $a \in \{-0.25, -0.50, -0.75\}$ and $\tau = 1,\dots,4$.
+
+%% ============================================================================
+\section{Exact two-Gamma Mellin conjugation for Branch~II}\label{sec:thm1}
+%% ============================================================================
+
+\begin{thm}[Exact two-Gamma conjugation and slit-plane Hardy semigroup for $M_c$]\label{thm:conjugation}
+For every $a < 0$, let
+\[
+\tilde c_{\mathrm{II},a}(r) := \left(\frac{1}{|a|} - \frac{1}{2r+1}\right)\tan(\pi r) = -\frac{2r + 1 + a}{a(2r+1)}\tan(\pi r),
+\]
+which is the exact Mellin symbol of $e^{+z/2}(\frac{1}{a}\widetilde{H}_0 + \frac{1}{2}\widetilde{Q}_0)$ throughout $\frac{1}{2} < \operatorname{Re} r < \frac{3}{2}$ (Lemma~\ref{lem:mellin}). Define the explicit two-Gamma multiplier
+\begin{equation}\label{eq:NL_II}
+N_{L,\mathrm{II}}(s; a) := \sin(\pi s)\,|a|^{-2s}\,\frac{\Gamma(2s + 2 + a)}{\Gamma(2s + 2)},
+\end{equation}
+which reduces at $a = -1$ to the elementary function $N_{L,\mathrm{II}}(s;-1) = \frac{\sin(\pi s)}{2s+1}$. Fix $(a, \sigma)$ in the pole-free strip regime:
+\[
+\text{either } a \in (-2, 0) \text{ and } \sigma \in \big(0, \tfrac{1}{2}\big), \qquad \text{or } a \in (-3, -2] \text{ and } \sigma \in \big(-1 - \tfrac{a}{2},\, \tfrac{1}{2}\big).
+\]
+Then:
+\begin{enumerate}
+  \item \emph{Exact shift identity:} $N_{L,\mathrm{II}}(s;a)\,\tilde c_{\mathrm{II},a}(s+\frac{1}{2}) = -N_{L,\mathrm{II}}(s+\frac{1}{2};a)$ meromorphically on $\mathbb{C}$.
+  \item \emph{Stirling asymptotics and pole-free shift strip:} $N_{L,\mathrm{II}}(s;a)$ is analytic and zero-free on the closed shift strip $\sigma \le \operatorname{Re} s \le \sigma + \frac{1}{2}$, with two-sided Stirling bounds on $\operatorname{Re} s = \sigma$:
+  \[
+  c(\sigma,a)(1+|\xi|)^a e^{\pi|\xi|} \le |N_{L,\mathrm{II}}(\sigma+i\xi;a)| \le C(\sigma,a)(1+|\xi|)^a e^{\pi|\xi|}.
+  \]
+  \item \emph{Explicit slit-plane Hardy contraction semigroup and exact spectrum:} Let $\mathcal{N}_{L,\mathrm{II}}$ denote the Fourier--Mellin multiplier operator with symbol $N_{L,\mathrm{II}}(s;a)$ on $\operatorname{Re} s = \sigma$, and define $\mathcal{H}_{\sigma,a} := \mathcal{N}_{L,\mathrm{II}}^{-1}(L^2_\sigma(\mathbb{R}))$ with norm $\|G\|_{\mathcal{H}_{\sigma,a}} := \|\mathcal{N}_{L,\mathrm{II}} G\|_{L^2_\sigma(\mathbb{R})}$ (by Paley--Wiener, elements of $\mathcal{H}_{\sigma,a}$ extend analytically to $|\operatorname{Im} z| < \pi$, i.e.\ the slit plane $X \in \mathbb{C}\setminus(-\infty,1]$). On the dense domain $D(M_c) := \mathcal{N}_{L,\mathrm{II}}^{-1}(H^1_\sigma(\mathbb{R}) \cap L^2_{\sigma+1/2}(\mathbb{R}))$, the edge-pinning operator $M_c$ satisfies
+  \[
+  \mathcal{N}_{L,\mathrm{II}}\,M_c\,\mathcal{N}_{L,\mathrm{II}}^{-1} = A_\sigma := -2\partial_z - e^{-z/2} \quad \text{on } D(A_\sigma) := H^1_\sigma(\mathbb{R}) \cap L^2_{\sigma+1/2}(\mathbb{R}),
+  \]
+  and generates the explicit $C_0$-contraction semigroup
+  \[
+  e^{\tau M_c} = \mathcal{N}_{L,\mathrm{II}}^{-1}\,S(\tau)\,\mathcal{N}_{L,\mathrm{II}}, \qquad (S(\tau)F)(z) := \exp\!\Big(-e^{-z/2}(e^\tau - 1)\Big)\,F(z - 2\tau),
+  \]
+  with $\|e^{\tau M_c}\|_{\mathcal{H}_{\sigma,a}\to\mathcal{H}_{\sigma,a}} \le e^{-2\sigma\tau}$ ($\tau \ge 0$), exact spectrum $\sigma(M_c|_{\mathcal{H}_{\sigma,a}}) = \{\operatorname{Re}\lambda \le -2\sigma\}$ (empty point spectrum on $\mathbb{C}$), and resolvent bound $\|(\lambda - M_c)^{-1}\|_{\mathcal{H}_{\sigma,a}} \le (\operatorname{Re}\lambda + 2\sigma)^{-1}$.
+\end{enumerate}
+\end{thm}
+
+\begin{remark}[Edge-pinning versus edge-stagnation scaling and the $a = -3$ pole threshold]\label{rem:thm1_scaling}
+On $\operatorname{Re} s = \sigma \in (0,\frac{1}{2})$, the shifted line $\operatorname{Re} r = \sigma + \frac{1}{2} \in (\frac{1}{2}, 1)$ lies across the simple pole $r = \frac{1}{2}$ of $\tan(\pi r)$ inside the edge-pinning strip $(\frac{1}{2}, \frac{3}{2})$. Consequently $\mathcal{N}_{L,\mathrm{II}}$ conjugates $M_c$---not the edge-stagnation operator $M_{\mathrm{II},a}^{\mathrm{bulk}}$---except at $a = -2$ where $M_c \equiv M_{\mathrm{II},-2}^{\mathrm{bulk}}$. For $a \ne -2$, $M_{\mathrm{II},a}^{\mathrm{bulk}} G - M_c G = (\frac{1}{a}+\frac{1}{2})\widetilde{H}_{\mathrm{edge}}[G] \notin L^2_\sigma(\mathbb{R})$ whenever $\widehat{G}(\frac{1}{2}) \ne 0$. Moreover, for $a \le -3$, every shift strip $[\sigma, \sigma+\frac{1}{2}]$ with $\sigma \in (0,\frac{1}{2})$ contains a pole $s_n = -1 - \frac{a+n}{2}$ of $\Gamma(2s+2+a)$, obstructing full-domain conjugation.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conjugation}]
+(1) Using $\tan(\pi(s+\frac{1}{2})) = -\cot(\pi s)$ and $a = -|a| < 0$,
+\begin{align*}
+\frac{N_{L,\mathrm{II}}(s+\frac{1}{2}; a)}{N_{L,\mathrm{II}}(s; a)}
+&= \frac{\sin(\pi s + \frac{\pi}{2})}{\sin(\pi s)}\cdot |a|^{-1}\cdot \frac{\Gamma(2s + 3 + a)}{\Gamma(2s + 2 + a)}\cdot \frac{\Gamma(2s + 2)}{\Gamma(2s + 3)} \\
+&= \cot(\pi s)\,\frac{2s + 2 + a}{|a|(2s + 2)} = -\tilde c_{\mathrm{II},a}\!\left(s + \tfrac{1}{2}\right).
+\end{align*}
+(2) Zeros of $\sin(\pi s)$ lie at $\mathbb{Z}$, outside $[\sigma,\sigma+\frac{1}{2}] \subset (0,1)$; $\Gamma(2s+2)$ is zero- and pole-free on $\operatorname{Re} s > -1$; poles of $\Gamma(2s+2+a)$ lie at $s_n = -1 - \frac{a+n}{2}$ ($n \in \mathbb{N}_0$), with rightmost pole $s_0 = -1 - \frac{a}{2} < \sigma$ in both specified regimes. Stirling's formula gives $|\Gamma(2\sigma+2+a+2i\xi)/\Gamma(2\sigma+2+2i\xi)| = (2|\xi|)^a(1 + O(|\xi|^{-1}))$, while $|\sin(\pi(\sigma+i\xi))| \asymp e^{\pi|\xi|}$ on $\sigma \in (0,\frac{1}{2})$.
+
+(3) Conjugating $S(\tau)$ by the unitary map $(U_\sigma F)(z) = e^{-\sigma z}F(z)$ from $L^2_\sigma(\mathbb{R})$ to $L^2(\mathbb{R})$ gives $(S_\sigma(\tau)u)(z) = e^{-2\sigma\tau}\exp(-e^{-z/2}(e^\tau - 1))u(z-2\tau)$, a strongly continuous semigroup on $L^2(\mathbb{R})$ with $\|S_\sigma(\tau)\|_{L^2\to L^2} \le e^{-2\sigma\tau}$ and closed generator $B_\sigma = -2\partial_z - 2\sigma - e^{-z/2}$ on $D(B_\sigma) = \{u \in H^1(\mathbb{R}) : e^{-z/2}u \in L^2(\mathbb{R})\}$. Pulling back via $U_\sigma^{-1}$ gives $D(A_\sigma) = H^1_\sigma(\mathbb{R}) \cap L^2_{\sigma+1/2}(\mathbb{R})$. For $F \in D(A_\sigma)$, $\widehat{F}(s)$ is analytic on $\sigma < \operatorname{Re} s < \sigma + \frac{1}{2}$ with $L^2$ boundary traces on both edges, and $\widehat{A_\sigma F}(s) = -2s\widehat{F}(s) - \widehat{F}(s+\frac{1}{2})$ on $\operatorname{Re} s = \sigma$. Setting $G := \mathcal{N}_{L,\mathrm{II}}^{-1} F$, analyticity and non-vanishing of $N_{L,\mathrm{II}}$ on $[\sigma,\sigma+\frac{1}{2}]$ imply $\widehat{G} = \widehat{F}/N_{L,\mathrm{II}}$ has $L^2$ traces on $\operatorname{Re} s = \sigma$ and $\operatorname{Re} r = \sigma + \frac{1}{2} \in (\frac{1}{2}, 1)$. Applying~(1) yields
+\[
+\frac{\widehat{A_\sigma F}(s)}{N_{L,\mathrm{II}}(s;a)} = -2s\,\widehat{G}(s) + \tilde c_{\mathrm{II},a}\!\left(s + \tfrac{1}{2}\right)\widehat{G}\!\left(s + \tfrac{1}{2}\right) = \widehat{M_c G}(s) \qquad (\operatorname{Re} s = \sigma),
+\]
+proving $\mathcal{N}_{L,\mathrm{II}} M_c \mathcal{N}_{L,\mathrm{II}}^{-1} = A_\sigma$ on $D(A_\sigma)$. Hille--Yosida gives the resolvent bound and $\sigma(M_c) \subset \{\operatorname{Re}\lambda \le -2\sigma\}$. For the reverse inclusion, the $L^2(\mathbb{R})$-adjoint $B_\sigma^* = 2\partial_z - 2\sigma - e^{-z/2}$ admits the explicit eigenfunctions
+\[
+\psi_\lambda(z) := \exp\!\left(\frac{2\sigma + \bar\lambda}{2}z - e^{-z/2}\right) \in D(B_\sigma^*)\setminus\{0\} \qquad (\forall \operatorname{Re}\lambda < -2\sigma),
+\]
+which decay exponentially as $z \to +\infty$ and super-exponentially as $z \to -\infty$. Hence every $\lambda$ with $\operatorname{Re}\lambda < -2\sigma$ belongs to $\sigma(B_\sigma)$ (in fact the residual spectrum, since $B_\sigma u = \lambda u$ has only super-exponentially growing solutions $C e^{-\frac{2\sigma+\lambda}{2}z + e^{-z/2}} \notin L^2(\mathbb{R})$). Closedness of $\sigma(B_\sigma)$ completes $\sigma(M_c|_{\mathcal{H}_{\sigma,a}}) = \{\operatorname{Re}\lambda \le -2\sigma\}$.
+\end{proof}
+
+%% ============================================================================
+\section{Weighted Sobolev coercivity for Branch~II}\label{sec:coercivity}
+%% ============================================================================
+
+\begin{lem}[Mellin representations of $\widetilde{H}_0$ and $\widetilde{Q}_0$]\label{lem:mellin}
+For $G \in L^2_\sigma(\mathbb{R})$ with $\sigma \in (\frac{1}{2}, \frac{3}{2})$:
+\begin{enumerate}
+  \item $T_{H_0} G := e^{+z/2}\widetilde{H}_0[G]$ is a bounded Fourier--Mellin multiplier on $L^2_\sigma(\mathbb{R})$ with symbol $-\tan(\pi r)$ on $\operatorname{Re} r = \sigma$ and exact norm
+  \[
+  \|T_{H_0}\|_{L^2_\sigma \to L^2_\sigma} = \max\!\big(|\tan(\pi\sigma)|,\, 1\big) =
+  \begin{cases}
+  |\tan(\pi\sigma)|, & \sigma \in (\frac{1}{2}, \frac{3}{4}) \cup (\frac{5}{4}, \frac{3}{2}), \\
+  1, & \sigma \in [\frac{3}{4}, \frac{5}{4}].
+  \end{cases}
+  \]
+  In particular, $\|T_{H_0}\|_{L^2_{5/8}\to L^2_{5/8}} = \cot(\frac{\pi}{8}) = \sqrt{2} + 1$.
+  \item $T_{Q_0} G := e^{+z/2}\widetilde{Q}_0[G]$ has Mellin symbol $-\frac{2\tan(\pi r)}{2r+1}$ on $\operatorname{Re} r = \sigma \in (\frac{1}{2}, \frac{3}{2})$, obeys $\partial_z\widetilde{Q}_0[G] = \widetilde{H}_0[G] - \widetilde{Q}_0[G]$, and satisfies $\|T_{Q_0}\|_{L^2_{5/8}\to L^2_{5/8}} \le \frac{8}{9}(\sqrt{2}+1)$.
+  \item For every $k \ge 0$, $\partial_z^k\widetilde{H}_0[G] = e^{-z/2}T_{H_0}((\partial_z - \frac{1}{2})^k G)$ and $\partial_z^k\widetilde{Q}_0[G] = e^{-z/2}T_{Q_0}((\partial_z - \frac{1}{2})^k G)$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Since $(T_{H_0}G)(\ln v) = v^{3/2}H_+[(\cdot)^{-3/2}G(\ln(\cdot))](v)$ is a multiplicative convolution on $(0,\infty)$, its Mellin symbol on $\operatorname{Re} r = \sigma$ is $\frac{1}{\pi}\mathrm{P.V.}\int_0^\infty \frac{u^{3/2-r-1}}{u-1}\,du = -\cot(\pi(\frac{3}{2}-r)) = -\tan(\pi r)$ throughout the Muckenhoupt $A_2$ strip $0 < \frac{3}{2} - \sigma < 1 \iff \sigma \in (\frac{1}{2}, \frac{3}{2})$. Monotonicity of $|\tan(\pi(\sigma+i\xi))|^2 = \frac{\cosh(2\pi\xi)-\cos(2\pi\sigma)}{\cosh(2\pi\xi)+\cos(2\pi\sigma)}$ in $\cosh(2\pi\xi) \ge 1$ yields the exact norm. Part~(3) follows from exact dilation commutation $\partial_z H_+ = H_+ \partial_z$ on $(0,\infty)$.
+\end{proof}
+
+\begin{thm}[Weighted $H^k_\sigma$ coercivity of $M_c$ for all $a \in [-2,0)$]\label{thm:sobolev_coerc}
+Let $a \in [-2, 0)$ and $M_c = -2\partial_z + \frac{1}{a}\widetilde{H}_0 + \frac{1}{2}\widetilde{Q}_0$.
+\begin{enumerate}
+  \item \emph{Exact $L^2_{1/4}$ energy identity:} For $G \in H^1_{1/4}(\mathbb{R}) \cap L^2_{5/8}(\mathbb{R})$,
+  \begin{equation}\label{eq:L2_quarter_id}
+  \begin{aligned}
+  \langle M_c G,\, G\rangle_{L^2_{1/4}}
+  &= -\frac{1}{2}\|G\|_{L^2_{1/4}}^2 - \frac{2-|a|}{4\pi|a|}\,\widehat{G}\!\left(\tfrac{1}{2}\right)^2
+     - \frac{1}{4\pi}\int_{-\infty}^\infty \frac{\xi\coth(\pi\xi)}{1+\xi^2}\,\big|\widehat{G}(\tfrac{1}{2}+i\xi)\big|^2\,d\xi \\
+  &\le -\frac{1}{2}\|G\|_{L^2_{1/4}}^2.
+  \end{aligned}
+  \end{equation}
+  \item \emph{Higher-order Plancherel coercivity:} For every $\sigma \in (\frac{1}{4}, \frac{3}{4})$ ($\sigma_1 := \sigma + \frac{1}{4} \in (\frac{1}{2}, 1)$), $k \in \mathbb{N}_0$, and $G \in H^{k+1}_\sigma(\mathbb{R}) \cap H^k_{\sigma_1}(\mathbb{R})$, the weighted bilinear form $\langle \partial_z^k M_c G,\, \partial_z^k G\rangle_{L^2_\sigma} := \int_{\mathbb{R}} e^{-2\sigma z}(\partial_z^k M_c G)(\partial_z^k G)\,dz$ converges absolutely (via $2\sigma + \frac{1}{2} = 2\sigma_1$) and satisfies
+  \[
+  \langle \partial_z^k M_c G,\, \partial_z^k G\rangle_{L^2_\sigma} = -2\sigma\|\partial_z^k G\|_{L^2_\sigma}^2 + \frac{1}{2\pi}\int_{-\infty}^\infty \operatorname{Re}\!\Big[(r-\tfrac{1}{2})^k\bar r^k\,\tilde c_{\mathrm{II},a}(r)\Big]|\widehat{G}(r)|^2\,d\xi,
+  \]
+  where $r = \sigma_1 + i\xi$. For every $a \in [-2,0)$ and every $\xi \in \mathbb{R}$, $\operatorname{Re}[(r-\frac{1}{2})^k\bar r^k\tilde c_{\mathrm{II},a}(r)] < 0$ for $(\sigma = \frac{3}{8}, k \in \{0,1,2\})$ and $(\sigma = \frac{5}{8}, k \in \{0,1,2,3\})$, giving
+  \begin{align*}
+  \langle \partial_z^k M_c G,\, \partial_z^k G\rangle_{L^2_{3/8}} &\le -\frac{3}{4}\|\partial_z^k G\|_{L^2_{3/8}}^2 \quad (k\le 2), \\
+  \langle \partial_z^k M_c G,\, \partial_z^k G\rangle_{L^2_{5/8}} &\le -\frac{5}{4}\|\partial_z^k G\|_{L^2_{5/8}}^2 \quad (k\le 3).
+  \end{align*}
+  At $\sigma = \frac{1}{4}$ ($\sigma_1 = \frac{1}{2}$), $\langle \partial_z^k M_c G, \partial_z^k G\rangle_{L^2_{1/4}} \le -\frac{1}{2}\|\partial_z^k G\|_{L^2_{1/4}}^2$ for all $a \in [-\frac{8}{5}, 0)$ (including $a = -1$), for every $G \in H^1_{1/4}(\mathbb{R}) \cap L^2_{5/8}(\mathbb{R})$ when $k = 0$ and every $G \in H^{k+1}_{1/4}(\mathbb{R}) \cap H^k_{1/2}(\mathbb{R})$ when $k = 1, 2$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+(1) Symmetrizing $\langle \widetilde{H}[G], G\rangle_{L^2_{1/4}} = \frac{1}{\pi}\iint \frac{f(v)f(v')}{v(v-v')}\,dv\,dv'$ ($f = v^{-1/2}G$) via $\frac{1}{v(v-v')} + \frac{1}{v'(v'-v)} = -\frac{1}{vv'}$ gives $-\frac{1}{2\pi}\widehat{G}(\frac{1}{2})^2$. Subtracting $\widetilde{H}_{\mathrm{edge}}[G] = -\frac{1}{\pi}\widehat{G}(\frac{1}{2})$ adds $+\frac{1}{\pi}\widehat{G}(\frac{1}{2})^2$, so $\frac{1}{a}\langle \widetilde{H}_0[G], G\rangle_{L^2_{1/4}} = -\frac{1}{2\pi|a|}\widehat{G}(\frac{1}{2})^2$. For $\frac{1}{2}\widetilde{Q}_0$, shifting $\operatorname{Re} r = \frac{1}{2}+\epsilon \to \frac{1}{2}^+$ picks up the Sokhotski--Plemelj residue $+\frac{1}{4\pi}\widehat{G}(\frac{1}{2})^2$ from $-\frac{\tan(\pi r)}{2r+1}$ plus $-\frac{1}{4\pi}\int \frac{\xi\coth(\pi\xi)}{1+\xi^2}|\widehat{G}(\frac{1}{2}+i\xi)|^2\,d\xi$. Summing yields $\frac{1}{4\pi} - \frac{1}{2\pi|a|} = -\frac{2-|a|}{4\pi|a|} \le 0$ for $|a| \le 2$.
+
+(2) Integration by parts gives $\langle -2\partial_z(\partial_z^k G), \partial_z^k G\rangle_{L^2_\sigma} = -2\sigma\|\partial_z^k G\|_{L^2_\sigma}^2$, while Lemma~\ref{lem:mellin}(3) gives the Plancherel formula on $\operatorname{Re} r = \sigma_1 = \sigma + \frac{1}{4}$. Set $P_k(\xi) := (r-\frac{1}{2})^k\bar r^k = ((\xi^2 + c) + \frac{i}{2}\xi)^k = R_k(x) + i\xi I_k(x)$ with $x := \xi^2 \ge 0$ and $c := \sigma_1(\sigma_1-\frac{1}{2})$. (As $|\xi|\to\infty$, $\operatorname{Re}[P_k\tilde c_{\mathrm{II},a}] = -\frac{k+|a|}{2|a|}|\xi|^{2k-1} + O(|\xi|^{2k-3})$.)
+
+\emph{Case $\sigma_1 = \frac{1}{2}$ ($k=1,2$):} Writing $r = \frac{1}{2} + i\xi$, we have $\tan(\pi r) = -\cot(i\pi\xi) = i\coth(\pi\xi)$ for $\xi \ne 0$. Because the factor $(r-\frac{1}{2})^k = (i\xi)^k$ cancels the simple pole of $\tan(\pi r)$ at $r = \frac{1}{2}$ with $|(i\xi)^k\coth(\pi\xi)| \le C_k(1+|\xi|)^k$, the shifted nonlocal operator $e^{+z/2}\partial_z^k(\frac{1}{a}\widetilde{H}_0 + \frac{1}{2}\widetilde{Q}_0)$ is bounded from $H^k_{1/2}(\mathbb{R})$ to $L^2_{1/2}(\mathbb{R})$ with zero $\delta$-residue, and the Plancherel formula holds on $\operatorname{Re} r = \frac{1}{2}$ for $G \in C_c^\infty(\mathbb{R})$ by dominated convergence as $\sigma_1 \downarrow \frac{1}{2}$ and extends by density to $H^{k+1}_{1/4}(\mathbb{R}) \cap H^k_{1/2}(\mathbb{R})$. Direct multiplication with $P_1(\xi) = \xi^2 + \frac{i}{2}\xi$, $P_2(\xi) = (\xi^4 - \frac{1}{4}\xi^2) + i\xi^3$, and $\frac{1}{|a|} - \frac{1}{2r+1} = \frac{1}{|a|} - \frac{1-i\xi}{2(1+\xi^2)}$ yields $\operatorname{Re}[P_1\tilde c_{\mathrm{II},a}] = \xi\coth(\pi\xi)(-\frac{1}{2|a|} + \frac{\frac{1}{2}-\xi^2}{2(1+\xi^2)}) \le \xi\coth(\pi\xi)(-\frac{1}{2|a|} + \frac{1}{4}) \le 0$ for $k=1, |a|\le 2$, and $\operatorname{Re}[P_2\tilde c_{\mathrm{II},a}] = \xi^3\coth(\pi\xi)(-\frac{1}{|a|} + \frac{\frac{5}{4}-\xi^2}{2(1+\xi^2)}) \le \xi^3\coth(\pi\xi)(-\frac{1}{|a|} + \frac{5}{8}) \le 0$ for $k=2, |a|\le \frac{8}{5}$ (using $\xi^3\coth(\pi\xi) \ge 0$).
+
+\emph{Case $\sigma_1 \in \{\frac{5}{8}, \frac{7}{8}\}$ (explicit rational polynomial bound for all $a \in [-2,0)$ and all $\xi \in \mathbb{R}$):} Decompose affinely in $\frac{1}{|a|} - \frac{1}{2} \ge 0$:
+\[
+\operatorname{Re}[P_k(\xi)\tilde c_{\mathrm{II},a}(r)] = \left(\frac{1}{|a|} - \frac{1}{2}\right)A_k(\xi) + \Big(\tfrac{1}{2}A_k(\xi) + B_k(\xi)\Big),
+\]
+where $\sin(2\pi\sigma_1) = -\frac{\sqrt{2}}{2}$, $D(\xi) := \cos(2\pi\sigma_1) + \cosh(2\pi\xi) > 0$, $d := 2\sigma_1 + 1 \in \{\frac{9}{4}, \frac{11}{4}\}$, and $\frac{1}{2} - \frac{1}{2r+1} = \frac{d(d-2)+4x+4i\xi}{2(d^2+4x)}$. Writing $U_k(x) + i\xi V_k(x) := (R_k(x) + i\xi I_k(x))(d(d-2) + 4x + 4i\xi)$ yields
+\[
+A_k(\xi) = -\frac{\frac{\sqrt{2}}{2}R_k(x) + \xi\sinh(2\pi\xi)I_k(x)}{D(\xi)}, \qquad
+\frac{1}{2}A_k(\xi) + B_k(\xi) = -\frac{\frac{\sqrt{2}}{2}U_k(x) + \xi\sinh(2\pi\xi)V_k(x)}{2 D(\xi)(d^2 + 4x)}.
+\]
+In all seven cases ($\sigma_1 = \frac{5}{8}, k\le 2$; $\sigma_1 = \frac{7}{8}, k\le 3$), $R_k(x) > 0$ (at $\sigma_1 = \frac{5}{8}, k=2$, $R_2(x) = (x-\frac{3}{64})^2 + \frac{1}{256} > 0$; all other $R_k$ have strictly positive coefficients), $I_k(x) \ge 0$, and every coefficient of $V_k(x)$ is strictly positive, giving $A_k(\xi) < 0$ and $V_k(x) > 0$. Applying $\xi\sinh(2\pi\xi) \ge 2\pi x > 6x$ and $\frac{7}{10} < \frac{\sqrt{2}}{2} < \frac{3}{4}$ reduces positivity of the second numerator to the exact rational polynomial lower bound $W_{k,\mathrm{lb}}(x) := \sum_j (\alpha_j U_{k,j} + 6 V_{k,j-1})x^j$ ($\alpha_j = \frac{7}{10}$ if $U_{k,j} \ge 0$, $\frac{3}{4}$ if $U_{k,j} < 0$), every coefficient of which is strictly positive:
+\begin{align*}
+\sigma_1 = \tfrac{5}{8}:\quad & W_{0,\mathrm{lb}} = \tfrac{63}{160} + \tfrac{134}{5}x, \qquad W_{1,\mathrm{lb}} = \tfrac{63}{2048} + \tfrac{87}{32}x + \tfrac{194}{5}x^2, \\
+& W_{2,\mathrm{lb}} = \tfrac{315}{131072} + \tfrac{633}{4096}x + \tfrac{9}{64}x^2 + \tfrac{254}{5}x^3; \\
+\sigma_1 = \tfrac{7}{8}:\quad & W_{0,\mathrm{lb}} = \tfrac{231}{160} + \tfrac{134}{5}x, \qquad W_{1,\mathrm{lb}} = \tfrac{4851}{10240} + \tfrac{601}{40}x + \tfrac{194}{5}x^2, \\
+& W_{2,\mathrm{lb}} = \tfrac{101871}{655360} + \tfrac{27081}{4096}x + \tfrac{1905}{64}x^2 + \tfrac{254}{5}x^3, \\
+& W_{3,\mathrm{lb}} = \tfrac{2139291}{41943040} + \tfrac{169533}{65536}x + \tfrac{29433}{2048}x^2 + \tfrac{681}{16}x^3 + \tfrac{314}{5}x^4.
+\end{align*}
+Each of these seven rational polynomial inequalities (with $R_k, I_k, U_k, V_k$ expanded algebraically) is also checked in exact rational arithmetic and in Lean~4; representative normalized symbols are displayed in Figure~\ref{fig:coercivity_closure}a.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_gclm/fig2_gclm_coercivity_and_closure.pdf}
+\caption{(a) Strict negativity of the edge-pinning Plancherel symbols for Branch~II (Theorem~\ref{thm:sobolev_coerc}, $\sigma_1=\frac{5}{8}$) and Branch~I (Theorem~\ref{thm:branch1_h1}, $a = -\frac{1}{2}$, $\theta = \frac{1}{4}$, i.e.\ $\sigma_1 = \mu + \frac{1}{4} = \frac{11}{12}$). (b) Nonlinear edge-pinning evolution of the non-analytic $C^{3,1}$ compactly supported datum $G_0(z) = 0.2(1-(z/2)^2)_+^4$ ($\widehat{G}_0(\frac{1}{2}) \ne 0$, discrete finite-difference initial energy $\mathcal{E}_{3/8}(0) \approx 2.98$ on the $N = 500$ grid; exact continuum value $\approx 3.06$) on $z \in [-12, 14]$ (second-order upwind, subtracted Hilbert quadrature, RK4 with $\Delta\tau \in \{10^{-3}, 2\times 10^{-3}, 4\times 10^{-3}\}$), measured in the uniform Theorem~\ref{thm:nonlinear} norm $\mathcal{E}_{3/8}(\tau)$ ($\sigma_- = \frac{3}{8}$, integrated over $z \ge -10$). All curves decay monotonically faster than the linear coercivity reference $e^{-1.5\tau} = e^{-2\lambda_0\tau}$ (versus the nonlinear bootstrap guarantee $e^{-0.75\tau}$ of Theorem~\ref{thm:nonlinear}), with $(c_l, c_\omega) \to (2,-1)$ (inset).}
+\label{fig:coercivity_closure}
+\end{figure}
+
+\begin{lem}[Far-field $L^2([0,\infty))$, scalar functional, and global $L^\infty$ bounds]\label{lem:farfield}
+For every $G \in H^2_{\sigma_-}(\mathbb{R}) \cap H^3_{5/8}(\mathbb{R})$ with $\sigma_- \in \{\frac{1}{4}, \frac{3}{8}\}$:
+\begin{enumerate}
+  \item With $C_{\sigma_-} := \cot(\pi(\frac{1}{2}-\sigma_-))$ ($C_{1/4} = 1$, $C_{3/8} = \sqrt{2}+1$),
+  \[
+  \|\partial_z^k\widetilde{H}[G]\|_{L^2([0,\infty),dz)} \le C_{\sigma_-}\|(\partial_z - \tfrac{1}{2})^k G\|_{L^2_{\sigma_-}(\mathbb{R})} \qquad (k = 0,1,2).
+  \]
+  Furthermore, the constant $\widetilde{H}_{\mathrm{edge}}[G]$ cancels identically in $\partial_z^m\widetilde{H}_0 = \partial_z^m\widetilde{H}$ ($m\ge 1$), $\partial_z\widetilde{Q}_0 = \widetilde{H} - \widetilde{Q}$, and $\partial_z^2\widetilde{Q}_0 = \partial_z\widetilde{H} - \widetilde{H} + \widetilde{Q}$, giving
+  \begin{multline*}
+  \|\widetilde{Q}[G]\|_{L^2([0,\infty))} + \sum_{m=1}^2\Big(\|\partial_z^m\widetilde{H}_0[G]\|_{L^2([0,\infty))} + \|\partial_z^m\widetilde{Q}_0[G]\|_{L^2([0,\infty))}\Big) \\
+  \le C\big(\|G\|_{H^2_{\sigma_-}} + \|G\|_{H^2_{5/8}}\big).
+  \end{multline*}
+  \item $|V_G| \le C_{V,\sigma_-}\|G\|_{L^2_{\sigma_-}}$ (with $C_{V,1/4} \approx 0.51036$, $C_{V,3/8} \approx 0.65136$) and $|\widetilde{H}_{\mathrm{edge}}[G]| \le \frac{1}{\pi}(2\|G\|_{L^2_{5/8}} + (1-2\sigma_-)^{-1/2}\|G\|_{L^2_{\sigma_-}})$.
+  \item $\sum_{j=0}^1(\|\partial_z^j\widetilde{H}_0[G]\|_{L^\infty(\mathbb{R})} + \|\partial_z^j\widetilde{Q}_0[G]\|_{L^\infty(\mathbb{R})}) + \|\partial_z^2\widetilde{Q}_0[G]\|_{L^\infty(\mathbb{R})} \le C_*(\|G\|_{H^2_{\sigma_-}} + \|G\|_{H^3_{5/8}})$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For~(1), on $v \ge 1$ we have $v^{-1} \le v^{-2\sigma_-}$. Since $v^{-2\sigma_-} \in A_2((0,\infty))$ with exact $H_+$-norm $\max(\cot(\pi(\frac{1}{2}-\sigma_-)), 1) = C_{\sigma_-}$ for $\sigma_- \in [\frac{1}{4},\frac{1}{2})$, setting $f_k(v) := v^{-1/2}(\partial_z-\frac{1}{2})^k G(\ln v)$ yields
+\begin{align*}
+\int_0^\infty |\partial_z^k\widetilde{H}[G]|^2\,dz
+&= \int_1^\infty v^{-1}|(H_+ f_k)(v)|^2\,dv
+\le C_{\sigma_-}^2\int_0^\infty v^{-2\sigma_--1}|(\partial_z-\tfrac{1}{2})^k G(\ln v)|^2\,dv \\
+&= C_{\sigma_-}^2\|(\partial_z-\tfrac{1}{2})^k G\|_{L^2_{\sigma_-}}^2.
+\end{align*}
+Writing $\widetilde{Q}[G](z) = e^{-z}\widetilde{Q}[G](0) + \int_0^z e^{z'-z}\widetilde{H}[G](z')\,dz'$ and applying Young's inequality gives
+\[
+\|\widetilde{Q}[G]\|_{L^2([0,\infty))} \le \tfrac{1}{\sqrt{2}}|\widetilde{Q}[G](0)| + \|\widetilde{H}[G]\|_{L^2([0,\infty))},
+\]
+where $|\widetilde{Q}[G](0)| \le |(T_{Q_0}G)(0)| + |\widetilde{H}_{\mathrm{edge}}[G]| \le C(\|G\|_{L^2_{\sigma_-}} + \|G\|_{H^1_{5/8}})$ by Lemma~\ref{lem:mellin} and part~(2). Constant cancellation in $\partial_z^{1,2}\widetilde{Q}_0$ yields the remaining $L^2([0,\infty))$ bounds. Part~(2) is Cauchy--Schwarz, and part~(3) combines $e^{-z/2}|u(z)| \le \sqrt{2}\|u\|_{H^1_{5/8}}$ on $z \le 0$ with one-dimensional Sobolev embedding on $[0,\infty)$ and parts~(1)--(2).
+\end{proof}
+
+%% ============================================================================
+\section{Nonlinear stability in weighted Sobolev spaces}\label{sec:nonlinear}
+%% ============================================================================
+
+\begin{thm}[Small-data global existence, uniqueness, and distributional blowup]\label{thm:nonlinear}
+Fix $a \in [-2, 0)$ (in particular $a = -1$, where $\bar\Omega_{\mathrm{I},-1} = \bar\Omega_{\mathrm{II},-1}$). Set $\sigma_- = \frac{3}{8}$ ($\lambda_0 = \frac{3}{4}$); if $a \in [-\frac{8}{5}, 0)$, all bounds below also hold with $\sigma_- = \frac{1}{4}$ ($\lambda_0 = \frac{1}{2}$) whenever $G_0 \in H^2_{1/4}(\mathbb{R})$. Define the weighted Sobolev space
+\[
+\mathcal{X}_{\mathrm{gCLM}} := \Big\{G \in H^2_{\sigma_-}(\mathbb{R}) \cap H^3_{5/8}(\mathbb{R}) : G \in L^\infty([0,\infty)),\ \partial_z G \in H^1([0,\infty))\Big\},
+\]
+with weighted energy $\mathcal{E}(\tau) := \sum_{k=0}^2\|\partial_z^k G\|_{L^2_{\sigma_-}}^2 + \sum_{k=0}^3\|\partial_z^k G\|_{L^2_{5/8}}^2$ and far-field norm $\mathcal{B}(\tau) := \|G\|_{L^\infty([0,\infty))} + \|\partial_z G\|_{H^1([0,\infty))}$. There exist $a$-dependent constants $\varepsilon_0 > 0$ and $M, C > 0$ such that for every initial datum $G_0 \in \mathcal{X}_{\mathrm{gCLM}}$ satisfying $\sqrt{\mathcal{E}(0)} + \mathcal{B}(0) \le \varepsilon_0$:
+\begin{enumerate}
+  \item \emph{Global existence and uniqueness:} There exists a unique global solution
+  \[
+  \begin{aligned}
+  G \in{} &C\big([0,\infty); H^1_{\sigma_-}(\mathbb{R}) \cap H^2_{5/8}(\mathbb{R})\big) \cap C_w\big([0,\infty); H^2_{\sigma_-}(\mathbb{R}) \cap H^3_{5/8}(\mathbb{R})\big) \\
+          &\cap L^\infty\big([0,\infty); \mathcal{X}_{\mathrm{gCLM}}\big) \cap L^2\big([0,\infty); H^{5/2}_{7/8}(\mathbb{R})\big)
+  \end{aligned}
+  \]
+  of~\eqref{eq:nonlin_edge_pin} with $G(\cdot,0) = G_0$ (constructed in Appendix~\ref{app:lwp} via Mellin-compatible weighted viscous regularization, Lions' parabolic theorem~\cite{Lions1969}, and vanishing viscosity; uniqueness holds in $C([0,\infty); H^1_{\sigma_-}(\mathbb{R})\cap H^2_{5/8}(\mathbb{R})) \cap L^\infty_{\mathrm{loc}}([0,\infty); \mathcal{X}_{\mathrm{gCLM}}) \cap L^2_{\mathrm{loc}}([0,\infty); L^2_{7/8}(\mathbb{R}))$).
+  \item \emph{Global exponential decay and parameter convergence:} For all $\tau \in [0,\infty)$,
+  \[
+  \mathcal{E}(\tau) \le \mathcal{E}(0)\,e^{-\lambda_0\tau}, \qquad \sqrt{\mathcal{E}(\tau)} + \mathcal{B}(\tau) \le \frac{M}{2}\varepsilon_0 < M\varepsilon_0, \qquad \lim_{z\to-\infty}G(z,\tau) = 0,
+  \]
+  and $|c_l(\tau) - 2| + |c_\omega(\tau) + 1| \le C\sqrt{\mathcal{E}(0)}\,e^{-\lambda_0\tau/2}$ (Figure~\ref{fig:coercivity_closure}b).
+  \item \emph{Global conservative distributional blowup:} The reconstructed vorticity $\Omega(X,\tau) = \frac{1}{a}(X-1)^{-1/2}(1+G(\ln(X-1),\tau))\mathbf{1}_{\{X>1\}}$ solves~\eqref{eq:gclm_dyn} globally on $\mathbb{R}$ in conservative weak form with zero $\delta(X-1)$ defect (Proposition~\ref{prop:weak_form}) and converges uniformly on compact subsets of $(1,\infty)$ to $\bar\Omega_{\mathrm{II},a}$. In physical variables, at the finite time $T_* = \int_0^\infty C_\omega(\tau)\,d\tau < \infty$, the singular edge $x_{\mathrm{edge}}(t) = C_l(\tau(t))^{-1} \sim c_L(T_*-t)^2$ collapses to $x = 0$ with exact exponent $\gamma = 2$, while the self-similar amplitude blows up as $C_\omega(\tau(t))^{-1} \sim (T_*-t)^{-1}$ (specifically, $u_x(0,t) \sim |a|^{-1}(T_*-t)^{-1} \to +\infty$).
+\end{enumerate}
+\end{thm}
+
+\begin{remark}[Function-space exclusion of power-law modes and non-genericity]\label{rem:space_exclusion}
+Pure-power perturbations $G(z) = e^{rz}$ never belong to $L^2_\sigma(\mathbb{R}) = L^2(e^{-2\sigma z}\,dz)$ on $\mathbb{R}$ for any $r \in \mathbb{C}$ and $\sigma \in \mathbb{R}$. Moreover, membership in $H^2_{\sigma_-}(\mathbb{R}) \cap H^3_{5/8}(\mathbb{R})$ forces $G(z) = O(e^{5z/8}) \to 0$ as $z \to -\infty$, which fixes both the edge singularity exponent $\beta = \frac{1}{2}$ and the edge amplitude $a^{-1}$ of $\Omega(X,\tau)$ (the latter via the edge-pinning choice of $c_\omega(\tau)$). Consequently, the growing Branch~II partner eigenmode $G_{\mathrm{II},*}(z) = (X-1)^{-(1+a)/2}$ ($\lambda_{\mathrm{II},*} = 1 + a > 0$ for $-1 < a < 0$, Proposition~\ref{prop:zeros}), which alters the edge exponent, is excluded by the weighted space $\mathcal{X}_{\mathrm{gCLM}}$ rather than stabilized within a free-exponent class. Consistently, the simulations in Section~\ref{sec:dns} start from smooth degenerate or regularized initial data whose edge exponent is free (hence lying outside $\mathcal{X}_{\mathrm{gCLM}}$) and converge to Branch~I for $a < -1$, confirming that the Branch~II stability manifold of Theorem~\ref{thm:nonlinear} is not generic.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonlinear}]
+We establish uniqueness and the \emph{a priori} closure below; global existence is constructed in Appendix~\ref{app:lwp}. Set $F[G] := \frac{1}{a}\widetilde{H}_0[G] + \frac{1}{2}\widetilde{Q}_0[G]$ and $c(z,\tau) := 2 + \widetilde{Q}[G](z) - V_G$. By one-dimensional Sobolev embedding on $(-\infty,0]$ and $[0,\infty)$, $|G(z,\tau)| \le \sqrt{2}\,e^{5z/8}\|G\|_{H^1_{5/8}} \to 0$ as $z \to -\infty$, and
+\begin{equation}\label{eq:wlinf}
+\|e^{-\alpha z}G\|_{L^\infty(\mathbb{R})} + \|e^{-\alpha z}\partial_z G\|_{L^\infty(\mathbb{R})} \le C(\sqrt{\mathcal{E}} + \mathcal{B}) \qquad \forall \alpha \in [0, \tfrac{5}{8}].
+\end{equation}
+
+\paragraph{Uniqueness in $L^\infty([0,T]; \mathcal{X}_{\mathrm{gCLM}}) \cap L^2_{\mathrm{loc}}([0,T]; L^2_{7/8}(\mathbb{R}))$.}
+Let $W := G_1 - G_2$ for two solutions in $C([0,T]; H^1_{\sigma_-}\cap H^2_{5/8}) \cap L^\infty([0,T]; \mathcal{X}_{\mathrm{gCLM}}) \cap L^2([0,T]; L^2_{7/8}(\mathbb{R}))$ with equal initial data. Subtracting~\eqref{eq:nonlin_edge_pin} yields
+\[
+\partial_\tau W = M_c W - (\widetilde{Q}[G_1] - V_{G_1})\partial_z W - (\widetilde{Q}_0[W] + \widetilde{H}_{\mathrm{edge}}[W] - V_W)\partial_z G_2 + F[G_1]W + F[W]G_2.
+\]
+Testing against $W$ in $L^2_\sigma(\mathbb{R})$ for $\sigma \in \{\sigma_-, \frac{5}{8}\}$ (using the Gelfand triple $H^1_{5/8}\cap L^2_{7/8} \hookrightarrow L^2_{5/8} \hookrightarrow (H^1_{5/8}\cap L^2_{7/8})^*$ at $\sigma = \frac{5}{8}$, where $W \in L^2([0,T]; L^2_{7/8})$ guarantees absolute convergence of $\langle T_{\tilde c}W, W\rangle_{L^2_{7/8}}$): $\langle M_c W, W\rangle_{L^2_\sigma} \le 0$ (Theorem~\ref{thm:sobolev_coerc}); integration by parts and Lemma~\ref{lem:farfield} control the $G_1$ and scalar terms by $C(\sqrt{\mathcal{E}_1}+\sqrt{\mathcal{E}_2})(\|W\|_{L^2_{\sigma_-}}^2 + \|W\|_{L^2_{5/8}}^2)$; and writing $\widetilde{Q}_0[W] = e^{-z/2}T_{Q_0}W$, $F[W] = e^{-z/2}T_F W$ with the weight split $e^{-2\sigma z}e^{-z/2} = e^{-(\sigma-1/8)z}e^{-5z/8}e^{-\sigma z}$ ($\alpha = \sigma - \frac{1}{8} \in [\frac{1}{8},\frac{1}{2}] \subset [0,\frac{5}{8}]$) controls the remaining terms via~\eqref{eq:wlinf} by $C(\sqrt{\mathcal{E}_2}+\mathcal{B}_2)\|W\|_{L^2_{5/8}}\|W\|_{L^2_\sigma}$. Summing over $\sigma \in \{\sigma_-, \frac{5}{8}\}$ and applying Gronwall gives $W \equiv 0$.
+
+\paragraph{A priori closure (Parts~(2)--(3)).}
+Assume $\sqrt{\mathcal{E}(\tau)} + \mathcal{B}(\tau) \le M\varepsilon_0$, with $\varepsilon_0$ small enough that $C_* M\varepsilon_0 \le 1$ (hence $c(z,\tau) \ge 1$ on $\mathbb{R}$) and $M\varepsilon_0 \le \frac{1}{2}$.
+
+\emph{Weighted energy estimate ($\mathcal{E}$):} Differentiating~\eqref{eq:nonlin_edge_pin} $k$ times ($k\le 2$ for $\sigma_-$, $k\le 3$ for $\sigma_+ = \frac{5}{8}$) and testing against $\partial_z^k G$ in $L^2_\sigma$:
+(i) the linear term satisfies $\langle \partial_z^k M_c G, \partial_z^k G\rangle_{L^2_\sigma} \le -2\sigma\|\partial_z^k G\|_{L^2_\sigma}^2 \le -\lambda_0\|\partial_z^k G\|_{L^2_\sigma}^2$ (Theorem~\ref{thm:sobolev_coerc}), plus the $\nu$-independent nonlocal $H^{5/2}_{7/8}$ dissipation $-c_0\|G\|_{H^{5/2}_{7/8}}^2$ from $k=3, \sigma=\frac{5}{8}$ (used in Appendix~\ref{app:lwp});
+(ii) top-order advection satisfies $-\langle (\widetilde{Q}-V_G)\partial_z^{k+1}G, \partial_z^k G\rangle_{L^2_\sigma} \le C\sqrt{\mathcal{E}}\|\partial_z^k G\|_{L^2_\sigma}^2$ by integration by parts and Lemma~\ref{lem:farfield}(2)--(3) (zero derivative loss);
+(iii) lower-order commutators ($1\le j\le k$) and stretching terms ($0\le j\le k$): for $j \le 1$ (and $j=2 < k$ for $\partial_z^2\widetilde{Q}_0[G]$), Lemma~\ref{lem:farfield}(3) gives $L^\infty$ bounds $\le C\sqrt{\mathcal{E}}$, yielding $\le C\mathcal{E}^{3/2}$; for top nonlocal derivatives $j \in \{2,3\}$ ($k-j \in \{0,1\}$, plus $j = k \in \{2,3\}$ for $\partial_z^j\widetilde{Q}_0[G]$), Lemma~\ref{lem:mellin}(3) gives $\partial_z^j\widetilde{Q}_0[G] = e^{-z/2}T_{Q_0}((\partial_z-\frac{1}{2})^j G)$ and $\partial_z^j F[G] = e^{-z/2}T_F((\partial_z-\frac{1}{2})^j G)$ whose stripped factors $T_{Q_0}((\partial_z-\frac{1}{2})^j G) = e^{+z/2}\partial_z^j\widetilde{Q}_0[G]$ and $T_F((\partial_z-\frac{1}{2})^j G) = e^{+z/2}\partial_z^j F[G]$ are bounded in $L^2_{5/8}$ by $C\sqrt{\mathcal{E}}$, and splitting $e^{-2\sigma z}e^{-z/2} = e^{-(\sigma-1/8)z}e^{-5z/8}e^{-\sigma z}$ with~\eqref{eq:wlinf} yields $\le C(\sqrt{\mathcal{E}}+\mathcal{B})\mathcal{E}$. Summing over $k$ and multiplying by $2$ gives
+\begin{equation}\label{eq:block1}
+\frac{d}{d\tau}\mathcal{E} + 2 c_0\|G\|_{H^{5/2}_{7/8}}^2 \le -2\lambda_0\,\mathcal{E} + 2 C_{\mathrm{nl}}(\sqrt{\mathcal{E}} + \mathcal{B})\,\mathcal{E}.
+\end{equation}
+
+\emph{Far-field derivative estimate ($P := \|\partial_z G\|_{H^1([0,\infty))}^2$):} Testing $\partial_z^{m+1}$\eqref{eq:nonlin_edge_pin} against $\partial_z^{m+1}G$ on $[0,\infty)$ ($m \in \{0,1\}$): inflow integration by parts at $z=0$ contributes $\frac{1}{2}c(0,\tau)(\partial_z^{m+1}G(0,\tau))^2 \le C\mathcal{E}$ (since $H^3_{5/8} \hookrightarrow C^2$), while Lemma~\ref{lem:farfield}(1),(3) bounds $\|\partial_z^{m+1}F[G]\|_{L^2([0,\infty))} \le C\sqrt{\mathcal{E}}$ and all lower $L^\infty$ coefficients by $C\sqrt{\mathcal{E}}$. Summing $m=0,1$ yields $\frac{1}{2}\dot P \le C_1\mathcal{E} + C_2(1+\mathcal{B})\sqrt{\mathcal{E}}\sqrt{P} + C_3\sqrt{\mathcal{E}}P$. Whenever $\dot{\mathcal{E}} \le 0$, for any $\delta > 0$,
+\[
+\frac{d}{d\tau}\sqrt{P + \mathcal{E} + \delta^2} = \frac{\frac{1}{2}\dot P + \frac{1}{2}\dot{\mathcal{E}}}{\sqrt{P+\mathcal{E}+\delta^2}} \le C_4(1+\mathcal{B})\sqrt{\mathcal{E}}, \qquad C_4 := \max(C_1+C_2, C_2+C_3).
+\]
+Integrating and letting $\delta \to 0^+$ yields $\sqrt{P(\tau)} \le \sqrt{P(0)} + \sqrt{\mathcal{E}(0)} + C_4\int_0^\tau(1+\mathcal{B})\sqrt{\mathcal{E}}\,ds$.
+
+\emph{Far-field amplitude estimate ($\|G\|_{L^\infty([0,\infty))}$):} Since $c \ge 1$ on $[0,\infty)$, every characteristic starts at $Z(0)\ge 0$ or enters at $Z(\tau_0) = 0$ with $|G(0,\tau_0)| \le C_0\sqrt{\mathcal{E}(\tau_0)}$, giving $\|G(\tau)\|_{L^\infty([0,\infty))} \le \|G_0\|_{L^\infty([0,\infty))} + C_0\sup_{s\le\tau}\sqrt{\mathcal{E}(s)} + C_5\int_0^\tau(1+\mathcal{B})\sqrt{\mathcal{E}}\,ds$.
+
+\emph{Bootstrap closure and global existence:} Set $K := 1 + \sqrt{2} + C_0 + \frac{3(C_4'+C_5')}{\lambda_0}$ (using the viscous-compatible constants $C_4' \ge C_4$, $C_5' \ge C_5$ from Appendix~\ref{app:lwp}), $M := 2(1+K)$, and require $2 C_{\mathrm{nl}}M\varepsilon_0 \le \frac{\lambda_0}{2}$. Then~\eqref{eq:block1} gives $\mathcal{E}(\tau) \le \mathcal{E}(0)e^{-\lambda_0\tau}$ and $\int_0^\tau\sqrt{\mathcal{E}}\,ds \le \frac{2}{\lambda_0}\sqrt{\mathcal{E}(0)}$. Substituting into the far-field derivative and amplitude estimates (with $1+\mathcal{B}\le\frac{3}{2}$ and $2 < 1+\sqrt{2}$) gives $\sqrt{\mathcal{E}(\tau)} + \mathcal{B}(\tau) \le \mathcal{B}(0) + K\sqrt{\mathcal{E}(0)} \le (1+K)\varepsilon_0 = \frac{M}{2}\varepsilon_0 < M\varepsilon_0$, closing strictly. Appendix~\ref{app:lwp} constructs the global solution $G$ via the Mellin-compatible weighted viscous regularization $\mathcal{D}_\nu G = \nu(1+e^{-z/2})\partial_z^2 G - \nu e^{-z/2}G$, transferring all uniform bounds (including $G \in L^2([0,\infty); H^{5/2}_{7/8}(\mathbb{R}))$ and the $\sigma_- = \frac{1}{4}$ extension for $a \in [-\frac{8}{5}, 0)$ in Step~5) in the $\nu \to 0^+$ limit. Part~(3) follows from Proposition~\ref{prop:weak_form}: integrating the exponential parameter bounds of Part~(2) yields $C_\omega(\tau) = A_\omega e^{-\tau}(1 + o(1))$ and $C_l(\tau) = A_l e^{2\tau}(1 + o(1))$ with $A_\omega := \exp\int_0^\infty (c_\omega(s)+1)\,ds > 0$ and $A_l := \exp\int_0^\infty (c_l(s)-2)\,ds > 0$, whence $T_* - t(\tau) = \int_\tau^\infty C_\omega(s)\,ds = A_\omega e^{-\tau}(1 + o(1))$; thus $A_\omega$ cancels identically in $C_\omega(\tau(t))^{-1} \sim (T_* - t)^{-1}$, $x_{\mathrm{edge}}(t) = C_l(\tau(t))^{-1} \sim c_L(T_* - t)^2$ with $c_L := A_l^{-1}A_\omega^{-2}$, and (since $H(\Omega)(0,\tau) = |a|^{-1} + O(\|G(\tau)\|_{L^2_{\sigma_-}}) \to |a|^{-1}$) $u_x(0,t) = C_\omega(\tau(t))^{-1}H(\Omega)(0,\tau(t)) \sim |a|^{-1}(T_* - t)^{-1}$.
+\end{proof}
+
+To illustrate Theorem~\ref{thm:nonlinear} on non-analytic data, Figure~\ref{fig:coercivity_closure}b evolves the nonlinear edge-pinning PDE~\eqref{eq:nonlin_edge_pin} from the $C^{3,1}$ compactly supported perturbation $G_0(z) = 0.2(1-(z/2)^2)_+^4$ ($\widehat{G}_0(\frac{1}{2}) \ne 0$) on a uniform grid $z \in [-12, 14]$ with $N = 500$ nodes ($\Delta z \approx 0.0521$, discrete finite-difference initial energy $\mathcal{E}_{3/8}(0) \approx 2.98$ versus exact continuum value $\approx 3.06$) and inflow boundary condition $G(-12,\tau) = 0$, using second-order upwind differencing for advection, cancellation-free panel-exact half-line Hilbert quadrature for $\widetilde{H}_0[G]$, trapezoidal integration for $\widetilde{Q}_0, \widetilde{H}_{\mathrm{edge}}, V_G$, and classical fourth-order Runge--Kutta (RK4) to $\tau = 4$ with fixed step $\Delta\tau = 10^{-3}$ ($a = -0.5$), $2\times 10^{-3}$ ($a = -1.0$), and $4\times 10^{-3}$ ($a \in \{-1.5, -2.0\}$). Across all four values of $a$, $\mathcal{E}_{3/8}(\tau)$ (evaluated on $z \ge -10$) decays monotonically faster than the linear coercivity reference $e^{-1.5\tau} = e^{-2\lambda_0\tau}$ while $|c_l(\tau)-2| + |c_\omega(\tau)+1|$ decays exponentially; an analogous small-data run ($G_0(0) = 0.02$, $N = 600$) in the companion validation script exhibits the same monotonic decay.
+
+%% ============================================================================
+\section{Weighted \texorpdfstring{$H^1$}{H1} coercivity for Branch~I}\label{sec:branch1_thm4}
+%% ============================================================================
+
+Although Branch~I admits no finite Gamma-product conjugator for $a \ne -1$, the same edge-pinning reduction yields an elementary coercivity proof for every $a \in [-1,0)$. Setting $\mu = (1-a)^{-1} \in [\frac{1}{2}, 1)$ and $\kappa = -\cos(\pi\mu) \ge 0$, define
+\begin{align*}
+\widetilde{H}_{\mathrm{I}}[G](z) &:= -\sin(\pi\mu)\,H_+\big[(\cdot)^{-\mu}G(\ln(\cdot))\big](e^z), &
+\widetilde{H}_{\mathrm{I},\mathrm{edge}}[G] &:= \frac{\sin(\pi\mu)}{\pi}\widehat{G}(\mu), \\
+\widetilde{Q}_{\mathrm{I}}[G](z) &:= \int_{-\infty}^z e^{z'-z}\widetilde{H}_{\mathrm{I}}[G](z')\,dz', \\
+V_{\mathrm{I},G} &:= \frac{a\sin(\pi\mu)}{\pi}\int_{\mathbb{R}} e^{(1-\mu)z}\ln(1+e^{-z})G(z)\,dz.
+\end{align*}
+Imposing edge-pinning scaling for Branch~I, $c_l = (1-a) - V_{\mathrm{I},G}$ and $c_\omega = -\mu c_l - \mu\widetilde{H}_{\mathrm{I},\mathrm{edge}}[G]$, yields the linearized operator
+\begin{equation}\label{eq:M_Ic}
+M_{\mathrm{I},c} G := -(1-a)(1 + \kappa e^{-\mu z})\partial_z G + \widetilde{H}_{\mathrm{I},0}[G] - (1-\mu)\widetilde{Q}_{\mathrm{I},0}[G],
+\end{equation}
+where $\widetilde{H}_{\mathrm{I},0}[G]$ and $\widetilde{Q}_{\mathrm{I},0}[G]$ are defined directly on the entire Muckenhoupt strip $\sigma_1 \in (\mu, 1+\mu)$ by the subtracted kernels
+\begin{align*}
+\widetilde{H}_{\mathrm{I},0}[G](z) &:= -\frac{\sin(\pi\mu)\,e^z}{\pi}\mathrm{P.V.}\int_0^\infty \frac{(v')^{-1-\mu}G(\ln v')}{e^z - v'}\,dv', \\
+\widetilde{Q}_{\mathrm{I},0}[G](z) &:= \int_{-\infty}^z e^{z'-z}\widetilde{H}_{\mathrm{I},0}[G](z')\,dz'
+\end{align*}
+(which coincide with $\widetilde{H}_{\mathrm{I}} - \widetilde{H}_{\mathrm{I},\mathrm{edge}}$ and $\widetilde{Q}_{\mathrm{I}} - \widetilde{H}_{\mathrm{I},\mathrm{edge}}$ whenever $\widehat{G}(\mu)$ converges).
+
+\begin{thm}[Weighted $H^1_\sigma(\mathbb{R})$ coercivity of Branch~I for all $a \in [-1,0)$]\label{thm:branch1_h1}
+Fix any $a \in [-1, 0)$ ($\mu = (1-a)^{-1} \in [\frac{1}{2},1)$, $\kappa = -\cos(\pi\mu) \ge 0$) and any $\theta \in (0,\frac{1}{2})$. Set $\sigma_1 := \mu + \theta$ and $\sigma := \sigma_1 - \frac{\mu}{2} = \frac{\mu}{2} + \theta \in (\frac{\mu}{2}, \frac{1+\mu}{2})$. Then for $k \in \{0,1\}$ and every $G \in H^{k+1}_\sigma(\mathbb{R}) \cap H^{k+1}_{\sigma_1}(\mathbb{R})$, the weighted bilinear form $\langle \partial_z^k M_{\mathrm{I},c} G, \partial_z^k G\rangle_{L^2_\sigma} := \int_{\mathbb{R}} e^{-2\sigma z}(\partial_z^k M_{\mathrm{I},c} G)(\partial_z^k G)\,dz$ converges absolutely (via $2\sigma + \mu = 2\sigma_1$) and satisfies, with $r = \sigma_1 + i\xi$:
+\begin{enumerate}
+  \item $\langle \partial_z^k M_{\mathrm{I},c} G,\, \partial_z^k G\rangle_{L^2_\sigma} = -(1-a)\sigma\|\partial_z^k G\|_{L^2_\sigma}^2 + \frac{1}{2\pi}\int_{\mathbb{R}} \operatorname{Re}[(r-\mu)^k\bar r^k c_a(\mu-r)]|\widehat{G}(r)|^2\,d\xi$.
+  \item For every $\xi \in \mathbb{R}$,
+  \begin{align*}
+  \operatorname{Re}[c_a(\mu-r)]
+  &= -(1-a)\kappa\sigma_1 \\
+  &\quad - \sin(\pi\mu)\frac{\sin(2\pi\theta)(\sigma_1(1+\theta)+\xi^2) + (1-\mu)\xi\sinh(2\pi\xi)}{(\cosh(2\pi\xi)-\cos(2\pi\theta))((1+\theta)^2+\xi^2)} < 0, \\
+  \operatorname{Re}[(r-\mu)\bar r\,c_a(\mu-r)]
+  &= -(1-a)\kappa\theta|r|^2 \\
+  &\quad - \sin(\pi\mu)|r|^2\frac{\sin(2\pi\theta)(\theta(1+\theta)+\xi^2) + \xi\sinh(2\pi\xi)}{(\cosh(2\pi\xi)-\cos(2\pi\theta))((1+\theta)^2+\xi^2)} < 0.
+  \end{align*}
+  \item Consequently, $\langle \partial_z^k M_{\mathrm{I},c} G, \partial_z^k G\rangle_{L^2_\sigma} \le -(1-a)\sigma\|\partial_z^k G\|_{L^2_\sigma}^2 - (1-a)\kappa(\sigma_1 - k\mu)\|\partial_z^k G\|_{L^2_{\sigma_1}}^2 \le -(1-a)\sigma\|\partial_z^k G\|_{L^2_\sigma}^2$ ($k = 0,1$). Choosing $\sigma_- = \frac{3\mu}{4} \in (\frac{\mu}{2},\mu)$ and $\sigma_+ = \frac{1+3\mu}{4} \in (\mu,\frac{1+\mu}{2})$ yields simultaneous $H^1_{\sigma_-}\cap H^1_{\sigma_+}$ coercivity and Cauchy--Schwarz boundedness of $V_{\mathrm{I},G}$ and $\widetilde{H}_{\mathrm{I},\mathrm{edge}}[G]$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+On the Muckenhoupt $A_2$ strip $\sigma_1 \in (\mu, 1+\mu)$, $e^{\mu z}(\widetilde{H}_{\mathrm{I},0} - (1-\mu)\widetilde{Q}_{\mathrm{I},0})$ has Mellin symbol $\sin(\pi\mu)\cot(\pi(\mu-r))\frac{r}{r+1-\mu}$. Combining with $-(1-a)\kappa e^{-\mu z}\partial_z G$ gives total $e^{-\mu z}$-shifted symbol $-(1-a)\kappa r + \sin(\pi\mu)\cot(\pi(\mu-r))\frac{r}{r+1-\mu} = c_a(\mu-r)$, proving~(1) by dilation commutation and Plancherel. Writing $r = \mu + \theta + i\xi$ gives $\cot(\pi(\mu-r)) = \frac{-\sin(2\pi\theta) + i\sinh(2\pi\xi)}{\cosh(2\pi\xi) - \cos(2\pi\theta)}$ with $\sin(2\pi\theta) > 0$. Both $\frac{r}{r+1-\mu} = \frac{\sigma_1(1+\theta)+\xi^2 + i(1-\mu)\xi}{(1+\theta)^2+\xi^2}$ ($k=0$) and $(r-\mu)\bar r\frac{r}{r+1-\mu} = |r|^2\frac{\theta(1+\theta)+\xi^2 + i\xi}{(1+\theta)^2+\xi^2}$ ($k=1$) have strictly positive real and imaginary coefficients for all $\xi \in \mathbb{R}$, proving~(2) and~(3) immediately.
+\end{proof}
+
+%% ============================================================================
+\section{Nonlinear simulations and branch selection}\label{sec:dns}
+%% ============================================================================
+
+For $a < -1$, Branch~I has an interior repelling stagnation point $X_* = 1 + (\cos\pi\mu)^{1/\mu} > 1$ and a formal partner eigenmode $\lambda_{\mathrm{I},*}(a) = |a|-1 > 0$, while Branch~II has strictly outgoing advection $\bar A_{\mathrm{II}} = 2v > 0$ and a formal decaying partner mode $\lambda_{\mathrm{II},*}(a) = 1+a < 0$ for $a \in (-2,-1)$ in edge-stagnation scaling and $a \in (-4,-2)$ in edge-pinning scaling (failing at $a = -2$, where the simple pole of $\tan(\pi r)$ cancels the zero of $\tilde c_{\mathrm{II},-2}$; Proposition~\ref{prop:zeros}). Neither mode lies in the weighted spaces of Theorem~\ref{thm:nonlinear} (Remark~\ref{rem:space_exclusion}): for $a < -1$, Branch~I's formal mode $G_{\mathrm{I},*}(z) = (X-1)^{-(|a|-1)/(1+|a|)}$ corresponds to a steeper $L^1_{\mathrm{loc}}\setminus L^2_{\mathrm{loc}}$ singularity $g_{\mathrm{I},*} \sim (X-1)^{-(1-\mu)}$ ($1-\mu > \frac{1}{2}$) excluded from smooth or $L^2_{\mathrm{loc}}$-regular perturbations, whereas regularized-Branch-II initial data have a free edge exponent and lie outside the fixed-exponent class $\mathcal{X}_{\mathrm{gCLM}}$. It is therefore natural to ask which branch attracts smooth degenerate and regularized half-line initial data under the full nonlinear flow.
+
+To investigate this without pinning the edge exponent, we evolve the dynamic-rescaling gCLM PDE~\eqref{eq:gclm_dyn} under the unit-slope normalization $H(\Omega)(0,\tau) \equiv 1$ of~\cite{HuangTongWang2026} (with edge pinned at $X = 1$) on the stretched coordinate $v(\rho) = 10^{-4}(e^\rho - 1)$ discretized by $N = 450$ uniform nodes in $\rho \in [0, 29]$ ($\Delta\rho \approx 0.0646$, evolved on the $449$ positive-$v$ nodes from $v_1 \approx 6.7\times 10^{-6}$ to $v_{\max} \approx 3.93\times 10^8$), with zero ghost padding on $X \le 1$ and constant extrapolation beyond $\rho = 29$. Spatial advection uses fifth-order upwind WENO5~\cite{JiangShu1996} together with an exact logarithmic-kernel quadrature for $J(v) := U(1+v) - U(1) = \frac{1}{\pi}\int_0^\infty \Omega(1+v')\ln\big|\frac{v-v'}{v'}\big|\,dv'$ (so $A(1+v) = c_l v + a J(v)$ and $U_X(1+v) = J'(v)$), and time integration uses third-order strong stability-preserving Runge--Kutta (SSP-RK3)~\cite{GottliebShuTadmor2001} with adaptive step $\Delta\tau = \min\big(0.25\,\Delta\rho/\max|A/v'|,\, 0.12/\max|c_\omega + U_X|,\, 0.02\big)$, evolved to $T_{\mathrm{end}} = 15$ for the quantitative checks below (and $T_{\mathrm{end}} = 25$ for the $a < -1$ profiles in Figure~\ref{fig:dns_selection}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures_gclm/fig3_gclm_dns_selection.pdf}
+\caption{(a) Nonlinear unit-slope dynamic-rescaling simulations at $a = -2.0$ ($N = 450$, $\rho \in [0, 29]$, $T_{\mathrm{end}} = 25$) from both smooth degenerate data ($\Omega_0(X) \propto -X^{-3}e^{-1/(X-1)}$) and regularized Branch~II data ($\Omega_0(X) \propto -(X-1+10^{-3})^{-1/2}$) collapsing onto Branch~I ($\beta = \frac{1}{3}$, $\gamma = 3.0$, $v_* = \frac{1}{8}$). The dashed Branch~II reference curve is rescaled to unit slope, $|a|\,|\bar\Omega_{\mathrm{II},-2}(X)| = (X-1)^{-1/2}$ ($H(\Omega)(0) = 1$), matching the simulation normalization. (b) $L^2_{\mathrm{loc}}$-criticality selection across $a = -1$: unit-slope simulations select Branch~I ($\gamma = 1-a$) for $a < -1$, whereas fixed-cutoff $X > 1$ evolution for $a \in \{-0.75, -0.5, -0.25\}$ ($T_{\mathrm{end}} = 15$) locks onto Branch~II ($\gamma = 2$, $\beta = \frac{1}{2}$).}
+\label{fig:dns_selection}
+\end{figure}
+
+\subsection{Convergence to Branch~I from smooth and regularized data for \texorpdfstring{$a < -1$}{a < -1}}
+Across $a \in \{-1.5, -2.0, -2.5\}$, smooth degenerate initial data $\Omega_0(X) \propto -X^{-3}e^{-1/(X-1)}$ and $\Omega_0(X) \propto -(X-1)^4 e^{-(X-1)}$, as well as regularized Branch~II data $\Omega_0(X) \propto -(X-1+10^{-3})^{-1/2}$, all converge to Branch~I (Figure~\ref{fig:dns_selection}a). At $N = 450$, the relaxed profiles achieve bulk steady residuals at most $2.7\times 10^{-8}$ (at $T_{\mathrm{end}} = 15$; dropping to $2.6\times 10^{-13}$ by $T_{\mathrm{end}} = 25$), relative pointwise errors of $0.64\%$--$1.89\%$ over three decades $X - 1 \in [0.05, 50]$, and spontaneous formation of the exact interior repelling stagnation point $X_* = 1 + (\cos\pi\mu)^{1/\mu}$ (for example, $X_{*,\mathrm{DNS}} = 1.1298$ versus $X_* = 1.1250$ at $a = -2.0$). At $a = -2.0$, all three initial data converge to the same shrinking exponent $\gamma = 2.9589$ with an inter-datum spread of $3.3\times 10^{-8}$; refining the grid from $N = 450$ to $N = 650$ moves $\gamma$ from $2.9589$ to $2.9752$, $X_{*,\mathrm{DNS}}$ from $1.1298$ to $1.1272$, and cuts the maximum relative profile error on $[0.05, 50]$ from $1.41\%$ to $0.75\%$, confirming that the small downward bias in $\gamma$ is a discretization effect.
+
+\subsection{The \texorpdfstring{$L^2_{\mathrm{loc}}$}{L2\_loc}-criticality selection mechanism across \texorpdfstring{$a = -1$}{a = -1}}
+Differentiating the unit-slope normalization $\int_1^\infty \frac{\Omega}{X}\,dX = -\pi$ in $\tau$ and integrating by parts gives
+\[
+c_\omega = \frac{1+a}{\pi}\int_1^\infty \frac{U_X\Omega}{X}\,dX - \frac{a}{\pi}\int_1^\infty \frac{U\Omega}{X^2}\,dX + \text{(edge flux at } X = 1^+\text{)}.
+\]
+For Branch~I, $U_X\Omega \sim (X-1)^{-2\mu}$ is integrable at $X = 1^+$ if and only if $2\mu < 1$, equivalently $a < -1$ ($\bar\Omega_{\mathrm{I},a} \in L^2_{\mathrm{loc}}$). In that regime the edge flux $\bar A_{\mathrm{I}}\bar\Omega_{\mathrm{I}} \sim (X-1)^{1-2\mu}$ vanishes identically and exact Beta integrals evaluate the right-hand side to $c_\omega = -1$ (checked numerically to $5.6\times 10^{-16}$), allowing smooth degenerate half-line data---which exclude the steeper $L^1_{\mathrm{loc}}\setminus L^2_{\mathrm{loc}}$ mode $g_{\mathrm{I},*}$---to relax smoothly onto Branch~I.
+
+Conversely, for $-1 < a < 0$, $\bar\Omega_{\mathrm{I},a} \notin L^2_{\mathrm{loc}}$ and the non-integrable edge flux $\bar A_{\mathrm{I}}\bar\Omega_{\mathrm{I}} \sim -(X-1)^{1-2\mu}$ must be matched to an inner traveling-wave region across $X = 1$. Enforcing a hard cutoff $\Omega \equiv 0$ on $X < 1$ without an inner layer blocks Branch~I and forces the evolution onto the $L^2_{\mathrm{loc}}$-critical threshold $\beta = \frac{1}{2}$, namely Branch~II (Figure~\ref{fig:dns_selection}b). Under the unit-slope normalization $H(\Omega)(0,\tau) = 1$, Branch~II is rescaled by $|a|$ from $a^{-1}(X-1)^{-1/2}\mathbf{1}_{\{X>1\}}$ to $-(X-1)^{-1/2}\mathbf{1}_{\{X>1\}}$, which multiplies both $(c_l, c_\omega)$ by $|a|$ to $(2|a|, -|a|)$ while preserving $\gamma = -c_l/c_\omega = 2$. Consistent with this rescaling, our fixed-cutoff simulations at $a = -0.75$, $-0.5$, and $-0.25$ lock onto $(c_l, c_\omega, \gamma, \beta) = (1.461, -0.734, 1.989, 0.498)$, $(1.002, -0.511, 1.959, 0.509)$, and $(0.507, -0.254, 1.997, 0.509)$, closely matching the exact Branch~II predictions $(2|a|, -|a|, 2, \frac{1}{2})$ throughout $-1 < a < 0$.
+
+%% ============================================================================
+\section{Concluding remarks and open problems}\label{sec:lean_open}
+%% ============================================================================
+
+We have established a combined spectral, analytical, and numerical picture for the singular half-line self-similar profiles of the generalized Constantin--Lax--Majda model~\eqref{eq:gclm} for $a < 0$. The critical value $a = -1$ acts simultaneously as a transcritical crossing between Huang--Tong--Wang's Branch~I and the fixed-exponent $\beta = \frac{1}{2}$ Branch~II family, as the geometric transition from finite-time inflow to an interior repelling stagnation point on Branch~I, and as the $L^2_{\mathrm{loc}}$-integrability threshold governing branch selection for free-exponent initial data. Exploiting the edge-pinning scaling, we obtained both an exact two-Gamma Mellin conjugation on slit-plane Hardy spaces (Theorem~\ref{thm:conjugation}) and a non-analytic weighted Sobolev nonlinear stability and distributional finite-time blowup theory within the fixed edge-exponent $\frac{1}{2}$ class across $a \in [-2, 0)$ (Theorems~\ref{thm:sobolev_coerc} and~\ref{thm:nonlinear}), together with weighted $H^1$ coercivity for the edge-pinning linearization of Branch~I on $[-1, 0)$ (Theorem~\ref{thm:branch1_h1}).
+
+Two analytical problems remain open beyond the scope of Theorems~\ref{thm:conjugation}--\ref{thm:branch1_h1}. First, extending Theorem~\ref{thm:branch1_h1} to nonlinear closure for Branch~I away from $a = -1$ will require higher-order characteristic estimates ($\partial_\zeta^2$) coupled to an inner traveling-wave matching across $X = 1$ for $-1 < a < 0$ (where $\bar\Omega_{\mathrm{I},a} \notin L^2_{\mathrm{loc}}$), and a weighted nonlinear stability analysis around the interior repelling stagnation point $X_*$ for $a < -1$. Second, proving how smooth degenerate initial data on $\mathbb{R}$ dynamically form the algebraic edge $(X-1)^{-\mu}\mathbf{1}_{\{X>1\}}$ prior to entering the support-interior regime remains an open dynamical question.
+
+%% ============================================================================
+\appendix
+\section{Small-data global existence for Theorem~\ref{thm:nonlinear} via weighted viscous regularization}\label{app:lwp}
+%% ============================================================================
+
+We construct the unique global solution $G$ of~\eqref{eq:nonlin_edge_pin} asserted in Theorem~\ref{thm:nonlinear}(1) for any fixed $a \in [-2, 0)$ and $\sigma_- = \frac{3}{8}$ ($\lambda_0 = \frac{3}{4}$), and extend it to $\sigma_- = \frac{1}{4}$ ($\lambda_0 = \frac{1}{2}$) for $a \in [-\frac{8}{5}, 0)$ in Step~5.
+
+\paragraph{Step 1: Hilbert Gelfand triple and Mellin-compatible weighted viscous operator.}
+Define the Hilbert spaces
+\[
+H := H^2_{3/8}(\mathbb{R}) \cap H^3_{5/8}(\mathbb{R}), \qquad V := H^3_{3/8}(\mathbb{R}) \cap H^4_{5/8}(\mathbb{R}) \cap H^4_{7/8}(\mathbb{R}),
+\]
+equipped with $\|u\|_H^2 := \mathcal{E}(u) = \sum_{k=0}^2\|\partial_z^k u\|_{L^2_{3/8}}^2 + \sum_{k=0}^3\|\partial_z^k u\|_{L^2_{5/8}}^2$ and $\|u\|_V^2 := \|u\|_{H^3_{3/8}}^2 + \|u\|_{H^4_{5/8}}^2 + \|u\|_{H^4_{7/8}}^2$. Because $C_c^\infty(\mathbb{R})$ is dense in both spaces and $V \hookrightarrow H$ continuously, $V \hookrightarrow H \hookrightarrow V^*$ is a Hilbert Gelfand triple. For $\nu \in (0, \nu_0]$ with $\nu_0 := \frac{\lambda_0}{16\sigma_+^2} = \frac{3}{25}$ (so $2\sigma_+^2\nu_0 = \frac{\lambda_0}{8}$ and $4\sigma_+^2\nu_0 = \frac{\lambda_0}{4}$), introduce the Mellin-compatible weighted viscous regularizer
+\begin{equation}\label{eq:D_nu}
+\mathcal{D}_\nu G := \nu\partial_z^2 G + \nu e^{-z/2}(\partial_z^2 - 1)G = \nu(1 + e^{-z/2})\partial_z^2 G - \nu e^{-z/2} G, \qquad \mathcal{L}_\nu := -M_c - \mathcal{D}_\nu.
+\end{equation}
+On each summand $L^2_\sigma(\mathbb{R})$ ($\sigma \in \{\frac{3}{8}, \frac{5}{8}\}$, $\sigma_1 := \sigma + \frac{1}{4} \in \{\frac{5}{8}, \frac{7}{8}\}$), dilation commutation and Plancherel give
+\[
+\big\langle -\partial_z^k\!\big(e^{-z/2}(\partial_z^2 - 1)u\big),\,\partial_z^k v\big\rangle_{L^2_\sigma}
+= \frac{1}{2\pi}\int_{\mathbb{R}} (r - \tfrac{1}{2})^k\bar r^k(-r^2 + 1)\,\widehat{u}(r)\overline{\widehat{v}(r)}\,d\xi \qquad (r = \sigma_1 + i\xi).
+\]
+Writing $P_k(\xi) = R_k(x) + i\xi I_k(x)$ ($x = \xi^2$) and $-r^2 + 1 = (x + 1 - \sigma_1^2) - 2i\sigma_1\xi$, the diagonal real part is
+\[
+\operatorname{Re}\!\big[P_k(\xi)(-r^2 + 1)\big] = (x + 1 - \sigma_1^2)R_k(x) + 2\sigma_1 x I_k(x) \ge c_k(1 + x)^{k+1} > 0 \qquad (\forall \xi \in \mathbb{R})
+\]
+for all seven pairs $(\sigma_1 = \frac{5}{8}, k\le 2)$ and $(\sigma_1 = \frac{7}{8}, k\le 3)$, since $1 - \sigma_1^2 > 0$, $R_k(x) > 0$, and $I_k(x) \ge 0$ (Theorem~\ref{thm:sobolev_coerc}). Meanwhile, since $|\tilde c_{\mathrm{II},a}(\sigma_1 + i\xi)| \le C_a$ is bounded on $\sigma_1 \in \{\frac{5}{8}, \frac{7}{8}\}$, the nonlocal term $\langle -e^{-z/2}T_{\tilde c}u, v\rangle_H$ is bounded by $C_a(\|u\|_{H^2_{5/8}}\|v\|_{H^2_{5/8}} + \|u\|_{H^3_{7/8}}\|v\|_{H^3_{7/8}}) \le C_a\|u\|_V\|v\|_V$. Moreover, from Theorem~\ref{thm:sobolev_coerc} at $(\sigma_1 = \frac{7}{8}, k=3)$, $-\operatorname{Re}[(r-\frac{1}{2})^3\bar r^3\tilde c_{\mathrm{II},a}(\frac{7}{8}+i\xi)] > 0$ grows as $\frac{3+|a|}{2|a|}|\xi|^5$, supplying a $\nu$-independent constant $c_0 = c_0(a) > 0$ with $-\operatorname{Re}[P_3\tilde c_{\mathrm{II},a}] \ge c_0(1+x)^{5/2}$. For the unweighted viscous term, $-\nu\langle \partial_z^{k+2} u, \partial_z^k u\rangle_{L^2_\sigma} = \nu\|\partial_z^{k+1} u\|_{L^2_\sigma}^2 - 2\sigma^2\nu\|\partial_z^k u\|_{L^2_\sigma}^2$, and by Plancherel $\|\partial_z u\|_{L^2_\sigma}^2 = \sigma^2\|u\|_{L^2_\sigma}^2 + \frac{1}{2\pi}\int \xi^2|\widehat{u}(\sigma+i\xi)|^2\,d\xi \ge \sigma^2\|u\|_{L^2_\sigma}^2$ controls the zeroth-order $\|u\|_{L^2_\sigma}^2$ inside $c_\nu\|u\|_V^2$ (while $-2\sigma_-^2\nu = -2\sigma_+^2\nu + \frac{1}{2}\nu$). Combining all terms, the bilinear form $\langle \mathcal{L}_\nu u, v\rangle_H$ is continuous on $V \times V$ and strictly coercive:
+\begin{equation}\label{eq:Lnu_coerc}
+\langle \mathcal{L}_\nu u, u\rangle_H \ge (\lambda_0 - 2\sigma_+^2\nu)\|u\|_H^2 + c_0\|u\|_{H^{5/2}_{7/8}}^2 + c_\nu\|u\|_V^2 \qquad (\forall u \in V).
+\end{equation}
+
+To pass from the $H$-pivot variational equation to the distributional PDE in Step~2, we first establish the regularity of the Riesz representative on $H$.
+
+\begin{lem}[Regularity of the Riesz representative $\Lambda^{-1}\psi$]\label{lem:riesz_reg}
+Let $\Lambda : H \xrightarrow{\sim} H^*$ denote the Riesz isomorphism $\langle \Lambda\varphi, \eta\rangle = \langle \varphi, \eta\rangle_H$ on $H = H^2_{3/8}(\mathbb{R}) \cap H^3_{5/8}(\mathbb{R})$. For every $\psi \in C_c^\infty(\mathbb{R})$, the unique element $\varphi := \Lambda^{-1}\psi \in H$ satisfying $\langle \varphi, \eta\rangle_H = \int_{\mathbb{R}} \psi\eta\,dz$ for all $\eta \in H$ lies in $V = H^3_{3/8}(\mathbb{R}) \cap H^4_{5/8}(\mathbb{R}) \cap H^4_{7/8}(\mathbb{R})$.
+\end{lem}
+\begin{proof}
+Fix a smooth nondecreasing cutoff $\chi \in C^\infty(\mathbb{R})$ with $\chi \equiv 0$ on $(-\infty, 0]$ and $\chi \equiv 1$ on $[1,\infty)$. For $\delta \in (0, 1]$ (chosen small below) and any $M > \delta^{-1}$, define
+\[
+\alpha_M(z) := \frac{1}{4}\,\chi\big(\delta(z + M + \delta^{-1})\big)\,\chi(-\delta z), \qquad \phi_M(z) := \int_z^0 \alpha_M(t)\,dt, \qquad \rho_M(z) := e^{\phi_M(z)}.
+\]
+Then $\alpha_M \in C_c^\infty(\mathbb{R})$ satisfies $0 \le \alpha_M \le \frac{1}{4}$, $\alpha_M \equiv \frac{1}{4}$ on $[-M, -\delta^{-1}]$, and $\alpha_M \equiv 0$ on $(-\infty, -M - \delta^{-1}] \cup [0,\infty)$. Since the two transition intervals $[-M-\delta^{-1},-M]$ and $[-\delta^{-1},0]$ are disjoint for $M > \delta^{-1}$, we have $|\alpha_M^{(j)}(z)| \le C_j \delta^j$ ($j \ge 1$) uniformly in $M$. Furthermore, $\phi_M(z) = 0$ on $[0,\infty)$, $\phi_M'(z) = -\alpha_M(z)$, and $\phi_M$ is constant on $(-\infty, -M-\delta^{-1}]$, so $\rho_M^{\pm 1} \in C_b^\infty(\mathbb{R})$ for each fixed $M$. In particular, $w_M := \rho_M\varphi \in H$ and $\eta_M := \rho_M^2\varphi \in H$ directly.
+
+\emph{Physical-space coercivity.} Because $\partial_z(\rho_M^{\mp 1} w) = \rho_M^{\mp 1}(\partial_z \pm \alpha_M)w$, induction yields $\partial_z^k(\rho_M^{\mp 1} w) = \rho_M^{\mp 1}(\partial_z \pm \alpha_M)^k w$. For $w \in C_c^\infty(\mathbb{R})$, expanding the product $\partial_z^k(\rho_M^{-1} w)\,\partial_z^k(\rho_M w) = [(\partial_z + \alpha_M)^k w][(\partial_z - \alpha_M)^k w]$, separating even and odd powers of $\pm\alpha_M$ via $(A+B)(A-B) = A^2 - B^2$, and integrating the frozen-$\alpha_M$ cross terms $2\alpha_M^2 w'' w$ ($k=2$), $6\alpha_M^2 w''' w'$, and $-6\alpha_M^4 w'' w$ ($k=3$) by parts twice against $e^{-2\sigma z}$ (collecting all terms containing $\alpha_M'$ or $\alpha_M''$ into an $O(\delta)$ remainder uniformly in $M$) yields
+\begin{align*}
+\sum_{k=0}^2 \big\langle \partial_z^k(\rho_M^{-1} w),\, \partial_z^k(\rho_M w)\big\rangle_{L^2_{3/8}}
+&= \int_{\mathbb{R}} e^{-3z/4}\Big(|\partial_z^2 w|^2 + (1 - 6\alpha_M^2)|\partial_z w|^2 \\
+&\qquad + \big(1 - \tfrac{7}{16}\alpha_M^2 + \alpha_M^4\big)|w|^2\Big)\,dz + O(\delta)\|w\|_{H^2_{3/8}}^2 \\
+&\ge \big(\tfrac{5}{8} - C\delta\big)\|w\|_{H^2_{3/8}}^2,
+\end{align*}
+and
+\begin{align*}
+\sum_{k=0}^3 \big\langle \partial_z^k(\rho_M^{-1} w),\, \partial_z^k(\rho_M w)\big\rangle_{L^2_{5/8}}
+&= \int_{\mathbb{R}} e^{-5z/4}\Big(|\partial_z^3 w|^2 + (1 - 15\alpha_M^2)|\partial_z^2 w|^2 \\
+&\qquad + \big(1 - \tfrac{21}{16}\alpha_M^2 + 15\alpha_M^4\big)|\partial_z w|^2 \\
+&\qquad + \big(1 + \tfrac{9}{16}\alpha_M^2 - \tfrac{59}{16}\alpha_M^4 - \alpha_M^6\big)|w|^2\Big)\,dz + O(\delta)\|w\|_{H^3_{5/8}}^2 \\
+&\ge \big(\tfrac{1}{16} - C\delta\big)\|w\|_{H^3_{5/8}}^2,
+\end{align*}
+since on $\alpha_M \in [0, \frac{1}{4}]$ the coefficients have exact minima $\frac{5}{8}, \frac{125}{128}$ (for $\sigma = \frac{3}{8}$) and $\frac{1}{16}, \frac{4973}{5120}, 1$ (for $\sigma = \frac{5}{8}$), with $C > 0$ depending only on $\chi$. By density of $C_c^\infty(\mathbb{R})$ in $H$, both inequalities extend to all $w \in H$. Fixing $\delta \in (0, 1]$ so that $C\delta \le \frac{1}{32}$, we obtain
+\begin{equation}\label{eq:rhoM_coerc}
+\langle u, \rho_M^2 u\rangle_H = \langle \rho_M^{-1}(\rho_M u),\, \rho_M(\rho_M u)\rangle_H \ge \frac{1}{32}\|\rho_M u\|_H^2 \qquad (\forall u \in H,\ \forall M > \delta^{-1}).
+\end{equation}
+
+\emph{Membership in $H^3_{7/8}(\mathbb{R})$.} Pick $R_\psi > 0$ with $\operatorname{supp}\psi \subset [-R_\psi, R_\psi]$. For all $M > \max(\delta^{-1}, R_\psi)$, $\alpha_M(t) = \frac{1}{4}\chi(-\delta t)$ on $[-M, 0]$, so $\rho_M(z) = \rho_\infty(z) := \exp\big(\int_z^0 \frac{1}{4}\chi(-\delta t)\,dt\big)$ on $[-M, \infty)$ independently of $M$; in particular, $\rho_M(z) = e^{-c_\delta} e^{-z/4}$ on $[-M, -\delta^{-1}]$ for a constant $c_\delta \in (0, \frac{1}{4\delta})$ independent of $M$. Applying~\eqref{eq:rhoM_coerc} to $u = \varphi$ gives
+\[
+\frac{1}{32}\|w_M\|_H^2 \le \langle \varphi, \rho_M^2\varphi\rangle_H = \int_{\mathbb{R}} \psi\,\rho_\infty\,w_M\,dz \le \|e^{3z/8}\psi\rho_\infty\|_{L^2(\mathbb{R})}\,\|w_M\|_H,
+\]
+so $\|w_M\|_H \le C(\psi,\delta)$ uniformly for all $M > \max(\delta^{-1}, R_\psi)$. On $(-M, -\delta^{-1})$, $\varphi = e^{c_\delta} e^{z/4} w_M$ yields $\partial_z^k\varphi = e^{c_\delta} e^{z/4}(\partial_z + \frac{1}{4})^k w_M$ ($0 \le k \le 3$), whence
+\[
+\sum_{k=0}^3 \int_{-M}^{-\delta^{-1}} e^{-7z/4}|\partial_z^k\varphi(z)|^2\,dz
+= e^{2c_\delta}\sum_{k=0}^3 \int_{-M}^{-\delta^{-1}} e^{-5z/4}\big|(\partial_z + \tfrac{1}{4})^k w_M(z)\big|^2\,dz
+\le C'(\psi,\delta).
+\]
+Letting $M \to \infty$ by monotone convergence gives $\varphi \in H^3_{7/8}((-\infty, -\delta^{-1}])$, and combining with $H^3_{5/8}([-\delta^{-1}, \infty)) \hookrightarrow H^3_{7/8}([-\delta^{-1}, \infty))$ proves $\varphi \in H^3_{7/8}(\mathbb{R})$.
+
+\emph{Difference-quotient regularity ($\partial_z\varphi \in H \cap H^3_{7/8}(\mathbb{R})$).} For $0 < |h| \le 1$, set $(\tau_h f)(z) := f(z+h)$ and $(\Delta_h f)(z) := h^{-1}(f(z+h) - f(z))$. Shifting $z \mapsto z+h$ inside each weighted inner product gives $\langle \tau_h\varphi, \eta\rangle_{H^m_\sigma} = e^{2\sigma h}\langle \varphi, \tau_{-h}\eta\rangle_{H^m_\sigma}$; subtracting $\langle \varphi, \eta\rangle_H = \int_{\mathbb{R}} \psi\eta\,dz$ and using $\langle \varphi, \tau_{-h}\eta - \eta\rangle_H = \int_{\mathbb{R}} (\tau_h\psi - \psi)\eta\,dz$ yields, for every $\eta \in H$,
+\[
+\langle \Delta_h\varphi, \eta\rangle_H
+= \int_{\mathbb{R}} (\Delta_h\psi)\,\eta\,dz
++ \frac{1 - e^{-3h/4}}{h}\langle \tau_h\varphi, \eta\rangle_{H^2_{3/8}}
++ \frac{1 - e^{-5h/4}}{h}\langle \tau_h\varphi, \eta\rangle_{H^3_{5/8}}.
+\]
+Testing with $\eta = \Delta_h\varphi \in H$ (using $\|\tau_h\varphi\|_{H^m_\sigma} = e^{\sigma h}\|\varphi\|_{H^m_\sigma}$ and $|(1 - e^{-2\sigma h})/h| \le 2\sigma e^{2\sigma}$) gives $\|\Delta_h\varphi\|_H \le C(\psi)$ uniformly in $0 < |h| \le 1$, hence $\partial_z\varphi \in H$. Next, for $M > \max(\delta^{-1}, R_\psi + 1)$, test with $\eta = \rho_M^2\Delta_h\varphi \in H$ and set $u_{M,h} := \rho_M\Delta_h\varphi \in H$. By~\eqref{eq:rhoM_coerc}, the left-hand side is at least $\frac{1}{32}\|u_{M,h}\|_H^2$, while $\operatorname{supp}(\Delta_h\psi) \subset [-R_\psi - 1, R_\psi + 1]$ gives $|\int_{\mathbb{R}}(\Delta_h\psi)\rho_\infty u_{M,h}\,dz| \le C(\psi,\delta)\|u_{M,h}\|_H$. In the shifted inner products, writing $\partial_z^k(\tau_h\varphi) = \rho_M^{-1}(\partial_z + \alpha_M)^k(\rho_M\tau_h\varphi)$ and $\partial_z^k(\rho_M^2\Delta_h\varphi) = \rho_M(\partial_z - \alpha_M)^k u_{M,h}$ cancels $\rho_M^{\pm 1}$ identically and yields $|\langle \tau_h\varphi, \rho_M^2\Delta_h\varphi\rangle_{H^m_\sigma}| \le C\|\rho_M\tau_h\varphi\|_{H^m_\sigma}\|u_{M,h}\|_{H^m_\sigma}$. Because the ratio $q_{M,h}(z) := \rho_M(z)/\rho_M(z+h) = \exp\big(\int_z^{z+h}\alpha_M(t)\,dt\big)$ satisfies $\|q_{M,h}\|_{C_b^3(\mathbb{R})} \le C$ uniformly in $M$ and $|h| \le 1$, we have
+\[
+\|\rho_M\tau_h\varphi\|_H = \|q_{M,h}\,\tau_h w_M\|_H \le C\|\tau_h w_M\|_H \le C e^{5/8}\|w_M\|_H \le C'(\psi,\delta).
+\]
+Consequently $\|u_{M,h}\|_H \le C''(\psi,\delta)$ uniformly in $0 < |h| \le 1$ and $M > \max(\delta^{-1}, R_\psi + 1)$. Restricting to $(-M, -\delta^{-1})$, letting $M \to \infty$ as above, and combining with $\|\Delta_h\varphi\|_{H^3_{5/8}(\mathbb{R})} \le C(\psi)$ yields $\|\Delta_h\varphi\|_{H^3_{7/8}(\mathbb{R})} \le C'''(\psi,\delta)$ uniformly for $0 < |h| \le 1$. Passing to a weak limit along $h \to 0$ gives $\partial_z\varphi \in H \cap H^3_{7/8}(\mathbb{R})$, so $\varphi \in H^3_{3/8}(\mathbb{R}) \cap H^4_{5/8}(\mathbb{R}) \cap H^4_{7/8}(\mathbb{R}) = V$.
+\end{proof}
+
+\paragraph{Step 2: Frozen-coefficient Kato--Majda iteration and invariant trapping.}
+Fix any $T > 0$ and define the invariant set
+\[
+\mathcal{K}_T := \Big\{G \in C([0,T]; H) \cap L^\infty([0,T]; \mathcal{X}_{\mathrm{gCLM}}) :
+\begin{aligned}
+&\mathcal{E}(G(\tau)) \le \mathcal{E}(0)e^{-\lambda_0\tau},\\
+&\sqrt{\mathcal{E}(G(\tau))} + \mathcal{B}(G(\tau)) \le M\varepsilon_0
+\end{aligned}
+\Big\},
+\]
+initialized by $G^{(0)}(\tau) := e^{-\lambda_0\tau/2}G_0 \in \mathcal{K}_T$. Given $G^{(n)} \in \mathcal{K}_T$, consider the linear parabolic Cauchy problem
+\begin{equation}\label{eq:km_lin}
+\partial_\tau G^{(n+1)} + \mathcal{L}_\nu G^{(n+1)} + \big(\widetilde{Q}[G^{(n)}] - V_{G^{(n)}}\big)\partial_z G^{(n+1)} = F[G^{(n)}]\,G^{(n)}, \qquad G^{(n+1)}(0) = G_0.
+\end{equation}
+
+\emph{Variational well-posedness and distributional PDE.} For the frozen-advection bilinear form $a_\nu^{(n)}(\tau; u, v) := \langle \mathcal{L}_\nu u, v\rangle_H + \langle (\widetilde{Q}[G^{(n)}] - V_{G^{(n)}})\partial_z u, v\rangle_H$:
+\begin{itemize}
+  \item For $j = 0$: $|\langle (\widetilde{Q}[G^{(n)}] - V_{G^{(n)}})\partial_z^{k+1}u, \partial_z^k v\rangle_{L^2_\sigma}| \le C M\varepsilon_0\|u\|_V\|v\|_H$ (and $\le C M\varepsilon_0\|u\|_H^2$ on $u = v$ by integration by parts).
+  \item For $j \in \{1, 2\}$: $\|\partial_z^j\widetilde{Q}_0[G^{(n)}]\|_{L^\infty(\mathbb{R})} \le C_* M\varepsilon_0$ by Lemma~\ref{lem:farfield}(3), giving $\le C_* M\varepsilon_0\|u\|_H\|v\|_H$.
+  \item For $j = 3$ ($k = 3, \sigma = \frac{5}{8}$ only): writing $\partial_z^3\widetilde{Q}_0[G^{(n)}] = e^{-z/2}T_{Q_0}((\partial_z-\frac{1}{2})^3 G^{(n)})$, the stripped factor $T_{Q_0}((\partial_z-\frac{1}{2})^3 G^{(n)}) = e^{+z/2}\partial_z^3\widetilde{Q}_0[G^{(n)}]$ has $L^2_{5/8}$-norm $\le C M\varepsilon_0$, while the weight split $e^{-5z/4}e^{-z/2} = e^{-z/2}e^{-5z/8}e^{-5z/8}$ places $e^{-z/2}$ on $\partial_z u$. Because $\frac{3}{8} < \frac{1}{2} < \frac{5}{8}$, Sobolev embedding on $(-\infty,0]$ and $[0,\infty)$ bounds $\|e^{-z/2}\partial_z u\|_{L^\infty(\mathbb{R})} \le C\|u\|_H$ without using $\mathcal{B}(u)$.
+\end{itemize}
+Thus $a_\nu^{(n)}(\tau; \cdot, \cdot)$ is measurable in $\tau$, uniformly continuous on $V \times V$, and uniformly coercive ($\ge \frac{1}{2}c_\nu\|u\|_V^2$ for $C M\varepsilon_0 \le \frac{\lambda_0}{4}$), while the forcing $\mathcal{F}^{(n)} := F[G^{(n)}]G^{(n)}$ obeys $\|\mathcal{F}^{(n)}(\tau)\|_H \le C_b M\varepsilon_0\sqrt{\mathcal{E}(G^{(n)}(\tau))} \in L^2([0,T]; H) \subset L^2([0,T]; V^*)$. By Lions' parabolic theorem~\cite{Lions1969} on $V \hookrightarrow H \hookrightarrow V^*$,~\eqref{eq:km_lin} admits a unique variational solution $G^{(n+1)} \in C([0,T]; H) \cap L^2([0,T]; V)$ with $\partial_\tau G^{(n+1)} \in L^2([0,T]; V^*)$. Because the residual $R(u) := \mathcal{L}_\nu u + (\widetilde{Q}[G^{(n)}]-V_{G^{(n)}})\partial_z u - \mathcal{F}^{(n)}$ maps $V \to L^2_{3/8}(\mathbb{R})$ continuously (using $\frac{3}{8}+\frac{1}{2}=\frac{7}{8}$) and maps $C_c^\infty(\mathbb{R}) \to H$, density of $C_c^\infty(\mathbb{R})$ in $V$ together with testing the variational identity against $\varphi := \Lambda^{-1}\psi \in V$ (Lemma~\ref{lem:riesz_reg}) yields $\frac{d}{d\tau}\int_{\mathbb{R}} G^{(n+1)}\psi\,dz + \int_{\mathbb{R}} R(G^{(n+1)})\psi\,dz = 0$ for every $\psi \in C_c^\infty(\mathbb{R})$. Hence $G^{(n+1)}$ solves~\eqref{eq:km_lin} distributionally with $\partial_\tau G^{(n+1)} = -R(G^{(n+1)}) \in L^2([0,T]; L^2_{3/8}(\mathbb{R}))$.
+
+\emph{Weighted energy decay.} Testing~\eqref{eq:km_lin} against $G^{(n+1)}$ in $H$, multiplying by $2$, and applying Young's inequality $2 C_b M\varepsilon_0\sqrt{\mathcal{E}^{(n)}}\sqrt{\mathcal{E}^{(n+1)}} \le C_b M\varepsilon_0(\mathcal{E}^{(n)} + \mathcal{E}^{(n+1)})$ gives, for $\nu \le \nu_0 = \frac{3}{25}$ (so $2\lambda_0 - 4\sigma_+^2\nu \ge \frac{7}{4}\lambda_0$) and $(2 C_a + 2 C_b)M\varepsilon_0 \le \frac{\lambda_0}{2}$ (so $\frac{7}{4}\lambda_0 - (2C_a+C_b)M\varepsilon_0 \ge \frac{5}{4}\lambda_0$),
+\begin{equation}\label{eq:km_block1}
+\frac{d}{d\tau}\mathcal{E}^{(n+1)} + \frac{5}{4}\lambda_0\,\mathcal{E}^{(n+1)} + 2\nu\sum_{k=0}^3\|\partial_z^{k+1}G^{(n+1)}\|_{L^2_{5/8}}^2 + 2 c_0\|G^{(n+1)}\|_{H^{5/2}_{7/8}}^2 \le \frac{\lambda_0}{4}\,\mathcal{E}^{(n)} \le \frac{\lambda_0}{4}\,\mathcal{E}(0)e^{-\lambda_0\tau}.
+\end{equation}
+Multiplying by $e^{\frac{5}{4}\lambda_0\tau}$ and integrating from $0$ to $\tau$ yields the exact decay preservation $\mathcal{E}^{(n+1)}(\tau) \le \mathcal{E}(0)e^{-\lambda_0\tau}$ and the $\nu$-independent bound $\int_0^T \|G^{(n+1)}\|_{H^{5/2}_{7/8}}^2\,d\tau \le C\mathcal{E}(0)$.
+
+\emph{Far-field $L^\infty$ barrier.} On $[0,\infty) \times [0,T]$, $u := G^{(n+1)}|_{[0,\infty)}$ lies in $C([0,T]; H^2_{3/8}([0,\infty))) \cap L^2([0,T]; H^3_{3/8}([0,\infty)))$ with $\partial_\tau u \in L^2([0,T]; L^2_{3/8}([0,\infty)))$ and solves the uniformly parabolic one-dimensional equation
+\[
+\partial_\tau u - \nu(1+e^{-z/2})\partial_z^2 u + c^{(n)}\partial_z u + \nu e^{-z/2} u = \mathcal{R}^{(n+1)}, \qquad \mathcal{R}^{(n+1)} := F[G^{(n+1)}] + F[G^{(n)}]G^{(n)},
+\]
+where $c^{(n)} := 2 + \widetilde{Q}[G^{(n)}] - V_{G^{(n)}} \in [1, 3]$ and $|\mathcal{R}^{(n+1)}(z,\tau)| \le C_5'(1 + M\varepsilon_0)\sqrt{E_{\mathrm{env}}(\tau)}$ with $E_{\mathrm{env}}(\tau) := \mathcal{E}(0)e^{-\lambda_0\tau}$ (by Lemma~\ref{lem:farfield}(3) applied to $G^{(n+1)}$ and $G^{(n)}$). Set the spatially constant barrier $Y(\tau) := \|G_0\|_{L^\infty([0,\infty))} + C_0\sqrt{\mathcal{E}(0)} + \int_0^\tau C_5'(1+M\varepsilon_0)\sqrt{E_{\mathrm{env}}(s)}\,ds \in C^1([0,T])$. Because $e^{-3z/4} \in L^1([0,\infty))$ and $\nu e^{-z/2}Y \ge 0$, Stampacchia truncation yields $h := (\pm u - Y)_+ \in C([0,T]; H^1_{3/8}([0,\infty)))$ with $h(0,\tau) = 0$, $h(\cdot,0) = 0$, and $\partial_\tau h \in L^2([0,T]; L^2_{3/8}([0,\infty)))$; testing the differential inequality for $\pm u - Y$ against $e^{-3z/4}h \ge 0$ and integrating by parts gives $\frac{1}{2}\frac{d}{d\tau}\|h\|_{L^2_{3/8}([0,\infty))}^2 \le C_\nu\|h\|_{L^2_{3/8}([0,\infty))}^2$, hence $h \equiv 0$ by Gronwall and $\|G^{(n+1)}(\tau)\|_{L^\infty([0,\infty))} \le Y(\tau) \le \|G_0\|_{L^\infty([0,\infty))} + C_0\sqrt{\mathcal{E}(0)} + \frac{3 C_5'}{\lambda_0}\sqrt{\mathcal{E}(0)}$.
+
+\emph{Far-field derivative regularity.} To establish and bound $P^{(n+1)} := \|\partial_z G^{(n+1)}\|_{H^1([0,\infty))}^2$, choose $\phi \in C_c^\infty([0,2))$ with $\phi \equiv 1$ on $[0,1]$ and set the tail function $w := (1-\phi)G^{(n+1)}$ (which vanishes identically on $[0,1]\times[0,T]$). Differentiating the $w$-equation once in $z$, $\partial_z w$ solves a one-dimensional uniformly parabolic Dirichlet problem on $(0,\infty)$ with bounded $C^1$ diffusion $\nu(1+e^{-z/2}) \in [\nu,2\nu]$, bounded $L^\infty$ coefficients $c^{(n)} + \frac{\nu}{2}e^{-z/2}$ and $\partial_z c^{(n)} + \nu e^{-z/2}$, initial datum $\partial_z((1-\phi)G_0) \in H^1_0(0,\infty)$, and forcing in $L^\infty([0,T]; L^2(0,\infty))$ (by Lemma~\ref{lem:farfield}(1), $|w|\le Y$, and compact support of $\phi'$ on $[1,2]$). By standard $H^1_0$-parabolic regularity on $(0,\infty)$, that Dirichlet problem admits a unique solution $\tilde v \in C([0,T]; H^1_0(0,\infty)) \cap L^2([0,T]; H^2(0,\infty))$ with $\partial_\tau \tilde v \in L^2([0,T]; L^2(0,\infty))$. Since $e^{-3z/4} \le 1$ on $[0,\infty)$ embeds $H^2(0,\infty) \hookrightarrow H^2_{3/8}([0,\infty))$ and differentiating the $w$-PDE gives $\partial_\tau(\partial_z w) \in L^2([0,T]; L^2_{3/8}([0,\infty)))$, weighted $L^2_{3/8}([0,\infty))$ Gronwall on $\partial_z w - \tilde v$ identifies $\partial_z w \equiv \tilde v$, whence $\partial_z G^{(n+1)} \in C([0,T]; H^1([0,\infty))) \cap L^2([0,T]; H^2([0,\infty)))$. Splitting $G^{(n+1)} = \phi G^{(n+1)} + w$: on $[0,3]$, $G^{(n+1)} \in L^2([0,T]; H^4([0,3]))$ gives $\partial_\tau\partial_z^2 G^{(n+1)} \in L^2([0,T]; L^2([0,3]))$ (justifying classical $L^2$ integration by parts with boundary term $-2\nu(\partial_z^3 G^{(n+1)}(0))(\partial_z^2 G^{(n+1)}(0))$); on the tail, $\partial_z^2 w = \partial_z\tilde v$ vanishes identically on $[0,1]$, so $\partial_z^2 w \in L^2([0,T]; H^1_0(0,\infty))$ pairs rigorously with $\partial_\tau\partial_z^2 w \in L^2([0,T]; H^{-1}(0,\infty))$ via $-\langle\partial_\tau\tilde v, \partial_z^2\tilde v\rangle_{L^2(0,\infty)}$, justifying the $m \in \{0,1\}$ energy identities for $P^{(n+1)}$.
+
+\emph{Bootstrap trapping of $P^{(n+1)}$.} Because $P^{(n+1)} \in C([0,T])$ with $\sqrt{P^{(n+1)}(0)} \le \varepsilon_0 < M\varepsilon_0$, let $T_* := \sup\{t \in [0,T] : \sqrt{P^{(n+1)}(\tau)} \le M\varepsilon_0 \text{ on } [0,t]\}$ and set $Q(\tau) := P^{(n+1)} + \mathcal{E}^{(n+1)} + E_{\mathrm{env}} + \delta^2$. On $[0,T_*]$, the advection commutator obeys $C_3'\sqrt{\mathcal{E}^{(n)}}P^{(n+1)}/\sqrt{Q} \le C_3'\sqrt{E_{\mathrm{env}}}\sqrt{P^{(n+1)}} \le C_3' M\varepsilon_0\sqrt{E_{\mathrm{env}}}$. In $\frac{1}{2}\dot Q = \frac{1}{2}\dot P^{(n+1)} + \frac{1}{2}\dot{\mathcal{E}}^{(n+1)} - \frac{\lambda_0}{2}E_{\mathrm{env}}$, the $m=1$ parabolic boundary term $2\nu|\partial_z^3 G^{(n+1)}(0)\partial_z^2 G^{(n+1)}(0)| \le \frac{\nu}{2}\|\partial_z^4 G^{(n+1)}\|_{L^2_{5/8}}^2 + C\nu\mathcal{E}^{(n+1)}$ (one-dimensional trace interpolation plus Young's inequality with $p=4, q=\frac{4}{3}$) is absorbed into $-\nu\|\partial_z^4 G^{(n+1)}\|_{L^2_{5/8}}^2$ inside $\frac{1}{2}\dot{\mathcal{E}}^{(n+1)}$, lower-order $e^{-z/2}$ commutators on $[0,\infty)$ are absorbed into $-\frac{\nu}{2}\|\partial_z^{m+2}G^{(n+1)}\|_{L^2([0,\infty))}^2$ plus $C\nu(\mathcal{E}^{(n+1)} + \sqrt{\mathcal{E}^{(n+1)}P^{(n+1)}})$, and $+\frac{\lambda_0}{8}\mathcal{E}^{(n)}$ is absorbed into $-\frac{\lambda_0}{2}E_{\mathrm{env}}$, leaving $\frac{d}{d\tau}\sqrt{Q} \le C_4'(1+M\varepsilon_0)\sqrt{E_{\mathrm{env}}}$ on $[0,T_*]$. Integrating and letting $\delta \to 0^+$ yields $\sqrt{P^{(n+1)}(\tau)} \le \sqrt{P(0)} + \sqrt{2\mathcal{E}(0)} + \frac{3 C_4'}{\lambda_0}\sqrt{\mathcal{E}(0)} \le \frac{M}{2}\varepsilon_0 < M\varepsilon_0$ on $[0,T_*]$ (with $K := 1 + \sqrt{2} + C_0 + \frac{3(C_4'+C_5')}{\lambda_0}$ and $M := 2(1+K)$), forcing $T_* = T$ by continuity and trapping $G^{(n+1)} \in \mathcal{K}_T$ strictly ($\sqrt{\mathcal{E}^{(n+1)}} + \mathcal{B}^{(n+1)} \le \mathcal{B}(0) + K\sqrt{\mathcal{E}(0)} \le \frac{M}{2}\varepsilon_0 < M\varepsilon_0$).
+
+\paragraph{Step 3: Global contraction ($n \to \infty$) for fixed $\nu \in (0,\nu_0]$.}
+For $n \ge 1$, let $W^{(n+1)} := G^{(n+1)} - G^{(n)}$ and $\mathcal{W}^{(n+1)}(\tau)^2 := \|W^{(n+1)}\|_{L^2_{3/8}}^2 + \|W^{(n+1)}\|_{L^2_{5/8}}^2$. Subtracting~\eqref{eq:km_lin} at $n+1$ and $n$, testing against $W^{(n+1)}$ in $L^2_{3/8}\cap L^2_{5/8}$ (using the Gelfand triple $H^1_{5/8}\cap H^1_{7/8} \hookrightarrow L^2_{5/8} \hookrightarrow (H^1_{5/8}\cap H^1_{7/8})^*$ at $\sigma = \frac{5}{8}$), and applying the exact uniqueness bounds from Theorem~\ref{thm:nonlinear} yields
+\[
+\frac{1}{2}\frac{d}{d\tau}\big(\mathcal{W}^{(n+1)}\big)^2 + \frac{\lambda_0}{2}\big(\mathcal{W}^{(n+1)}\big)^2 \le C_{\mathrm{diff}}M\varepsilon_0\,\mathcal{W}^{(n)}\mathcal{W}^{(n+1)} \le \frac{\lambda_0}{4}\big(\mathcal{W}^{(n+1)}\big)^2 + \frac{(C_{\mathrm{diff}}M\varepsilon_0)^2}{\lambda_0}\big(\mathcal{W}^{(n)}\big)^2.
+\]
+Choosing $\varepsilon_0$ small enough that $2 C_{\mathrm{diff}}M\varepsilon_0 \le \frac{\lambda_0}{2}$ gives $\frac{d}{d\tau}(e^{\lambda_0\tau/2}(\mathcal{W}^{(n+1)})^2) \le \frac{\lambda_0}{8}e^{\lambda_0\tau/2}(\mathcal{W}^{(n)})^2$, hence $\sup_{[0,T]}\mathcal{W}^{(n+1)} \le \frac{1}{2}\sup_{[0,T]}\mathcal{W}^{(n)}$ for all $n \ge 1$. Since $T > 0$ is arbitrary, $G^{(n)} \to G^\nu$ strongly in $C([0,\infty); H^1_{3/8}\cap H^2_{5/8})$ (by interpolation against the uniform $H$-bound) and weak-* in $L^\infty([0,\infty); \mathcal{X}_{\mathrm{gCLM}}) \cap L^2_{\mathrm{loc}}([0,\infty); V)$ to a global viscous solution $G^\nu$ satisfying $\mathcal{E}(G^\nu(\tau)) \le \mathcal{E}(0)e^{-\lambda_0\tau}$, $\sqrt{\mathcal{E}(G^\nu)} + \mathcal{B}(G^\nu) \le \mathcal{B}(0) + K\sqrt{\mathcal{E}(0)} \le \frac{M}{2}\varepsilon_0$, $\partial_z G^\nu \in L^2_{\mathrm{loc}}([0,\infty); H^2([0,\infty)))$, and $\int_0^\infty \|G^\nu\|_{H^{5/2}_{7/8}}^2\,d\tau \le C\mathcal{E}(0)$ uniformly in $\nu \in (0,\nu_0]$.
+
+\paragraph{Step 4: Vanishing viscosity ($\nu \to 0^+$).}
+For $\nu_1, \nu_2 \in (0, \nu_0]$, let $W := G^{\nu_1} - G^{\nu_2}$ and $\mathcal{W}^2 := \|W\|_{L^2_{3/8}}^2 + \|W\|_{L^2_{5/8}}^2$. Testing the difference PDE against $W$ in $L^2_{3/8} \cap L^2_{5/8}$ (again via $H^1_{5/8}\cap H^1_{7/8} \hookrightarrow L^2_{5/8} \hookrightarrow (H^1_{5/8}\cap H^1_{7/8})^*$ at $\sigma = \frac{5}{8}$) absorbs the nonlinear difference into $-\frac{\lambda_0}{2}\mathcal{W}^2$ and leaves only the viscous remainder $\langle \mathcal{D}_{\nu_1}G^{\nu_1} - \mathcal{D}_{\nu_2}G^{\nu_2}, W\rangle_{L^2_{3/8}\cap L^2_{5/8}}$:
+\begin{itemize}
+  \item Unweighted parts $\nu_i\langle \partial_z^2 G^{\nu_i}, W\rangle_{L^2_\sigma}$ and the $\sigma = \frac{3}{8}$ weighted part $\nu_i\langle (\partial_z^2 - 1)G^{\nu_i}, W\rangle_{L^2_{5/8}}$ are bounded by $C\nu_i(\|G^{\nu_1}\|_H^2 + \|G^{\nu_2}\|_H^2) \le C\nu_i\mathcal{E}(0)e^{-\lambda_0\tau}$.
+  \item The $\sigma = \frac{5}{8}$ weighted part $\nu_i\langle (\partial_z^2 - 1)G^{\nu_i}, W\rangle_{L^2_{7/8}}$ is bounded by $C\nu_i(\|G^{\nu_1}\|_{H^{5/2}_{7/8}}^2 + \|G^{\nu_2}\|_{H^{5/2}_{7/8}}^2)$, which integrates over $[0,\infty)$ to at most $C(\nu_1 + \nu_2)\mathcal{E}(0)$ by the $\nu$-independent $M_c$-dissipation bound from Step~3.
+\end{itemize}
+Integrating over $[0,\infty)$ yields $\sup_{\tau \ge 0}\mathcal{W}(\tau)^2 \le C(\nu_1 + \nu_2)\mathcal{E}(0) \to 0$. Thus $\{G^\nu\}$ is Cauchy in $C([0,\infty); L^2_{3/8}\cap L^2_{5/8})$ at rate $O(\sqrt{\nu})$, converging strongly in $C([0,\infty); H^1_{3/8}(\mathbb{R})\cap H^2_{5/8}(\mathbb{R}))$ and weak-* in $L^\infty([0,\infty); \mathcal{X}_{\mathrm{gCLM}}) \cap L^2([0,\infty); H^{5/2}_{7/8}(\mathbb{R}))$ (with $G \in C_w([0,\infty); H)$) to the unique global solution $G$ of~\eqref{eq:nonlin_edge_pin}, with all bounds in Theorem~\ref{thm:nonlinear}(2) preserved by weak lower semicontinuity.
+
+\paragraph{Step 5: Extension to $\sigma_- = \frac{1}{4}$ ($\lambda_0 = \frac{1}{2}$) for $a \in [-\frac{8}{5}, 0)$.}
+Suppose $a \in [-\frac{8}{5}, 0)$ and $G_0 \in H^2_{1/4}(\mathbb{R})\cap H^3_{5/8}(\mathbb{R})$ with $\sqrt{\mathcal{E}_{1/4}(0)} + \mathcal{B}(0) \le \varepsilon_{0,1/4}$, where $\varepsilon_{0,1/4} \le \varepsilon_{0,3/8}/\sqrt{2}$ is chosen sufficiently small to absorb the $\sigma_- = \frac{1}{4}$ nonlinear terms at $\lambda_0 = \frac{1}{2}$ and the Step~4 difference terms in $L^2_{1/4}(\mathbb{R})\cap L^2_{5/8}(\mathbb{R})$. Because $e^{-3z/4} \le e^{-z/2} + e^{-5z/4}$ on $\mathbb{R}$, $\mathcal{E}_{3/8}(0) \le 2\mathcal{E}_{1/4}(0)$ and hence $\sqrt{\mathcal{E}_{3/8}(0)} + \mathcal{B}(0) \le \varepsilon_{0,3/8}$, so Steps~1--3 construct the global viscous family $G^\nu$ ($\nu \in (0,\nu_0]$) satisfying $\mathcal{E}_{3/8}(G^\nu(\tau)) \le \mathcal{E}_{3/8}(0)e^{-3\tau/4}$, $\mathcal{B}(G^\nu(\tau)) \le \mathcal{B}(0) + K\sqrt{\mathcal{E}_{3/8}(0)} \le \mathcal{B}(0) + \sqrt{2}K\sqrt{\mathcal{E}_{1/4}(0)}$, and $G^\nu \in L^\infty([0,\infty); H^2_{1/4}(\mathbb{R})) \cap L^2_{\mathrm{loc}}([0,\infty); H^3_{1/4}(\mathbb{R}))$ (combining $H^3_{3/8}((-\infty,0]) \hookrightarrow H^3_{1/4}((-\infty,0])$ with $G^\nu \in L^\infty([0,\infty))$ and $\partial_z G^\nu \in L^\infty(H^1([0,\infty))) \cap L^2_{\mathrm{loc}}(H^2([0,\infty)))$). Moreover, because $e^{-3z/2} \le e^{-7z/4} + e^{-5z/4}$ on $\mathbb{R}$ implies $V \hookrightarrow H^4_{3/4}(\mathbb{R})$, the $e^{-z/2}$-weighted nonlocal and viscous terms in $\partial_\tau G^\nu$ pair in $L^2_{3/4}(\mathbb{R}) \times L^2_{1/4}(\mathbb{R})$ against $H^2_{1/4}(\mathbb{R})$ (while the unweighted terms pair via integration by parts against $H^3_{1/4}(\mathbb{R})$), confirming $\partial_\tau G^\nu \in L^2_{\mathrm{loc}}([0,\infty); (H^3_{1/4}(\mathbb{R}))^*)$.
+
+Testing the viscous PDE for $G^\nu$ in $H^2_{1/4}\cap H^3_{5/8}$ via the Gelfand triple $H^3_{1/4}(\mathbb{R}) \hookrightarrow H^2_{1/4}(\mathbb{R}) \hookrightarrow (H^3_{1/4}(\mathbb{R}))^*$: at $\sigma = \frac{1}{4}$ ($\sigma_1 = \frac{1}{2}$, $r = \frac{1}{2} + i\xi$, $x = \xi^2$), $\operatorname{Re}[P_k(\xi)(-r^2+1)]$ equals $x + \frac{3}{4} > 0$ ($k=0$), $x^2 + \frac{5}{4}x \ge 0$ ($k=1$), and $x^3 + \frac{3}{2}x^2 - \frac{3}{16}x \ge -\frac{3}{16}x$ ($k=2$). Since $\widehat{(\partial_z - \frac{1}{2})G^\nu}(\frac{1}{2}+i\xi) = i\xi\widehat{G^\nu}(\frac{1}{2}+i\xi)$, Plancherel, the pointwise weight bound $e^{-z} \le e^{-3z/4} + e^{-5z/4}$ on $\mathbb{R}$, and $(a-b)^2 \le 2a^2 + 2b^2$ give
+\begin{align*}
+\frac{1}{2\pi}\int_{\mathbb{R}} x\,\big|\widehat{G^\nu}(\tfrac{1}{2}+i\xi)\big|^2\,d\xi
+&= \big\|(\partial_z - \tfrac{1}{2})G^\nu\big\|_{L^2_{1/2}}^2 \\
+&\le 2\|\partial_z G^\nu\|_{L^2_{3/8}}^2 + \tfrac{1}{2}\|G^\nu\|_{L^2_{3/8}}^2 + 2\|\partial_z G^\nu\|_{L^2_{5/8}}^2 + \tfrac{1}{2}\|G^\nu\|_{L^2_{5/8}}^2
+\le 2\,\mathcal{E}_{3/8}(G^\nu),
+\end{align*}
+so the sole negative viscous piece is bounded by $\frac{3}{16}\nu\|(\partial_z - \frac{1}{2})G^\nu\|_{L^2_{1/2}}^2 \le \frac{3}{8}\nu\mathcal{E}_{3/8}(G^\nu(\tau)) \le \frac{3}{8}\nu\mathcal{E}_{3/8}(0)e^{-3\tau/4}$. Combining this with Theorem~\ref{thm:sobolev_coerc} at $\sigma = \frac{1}{4}$ (and the nonlinear weight split $e^{-z/2}e^{-z/2} = e^{-z/8}e^{-5z/8}e^{-z/4}$ with $\alpha = \frac{1}{8} \in [0,\frac{5}{8}]$) gives $\frac{d}{d\tau}\mathcal{E}_{1/4}(G^\nu) + \frac{1}{2}\mathcal{E}_{1/4}(G^\nu) \le \frac{3}{4}\nu\mathcal{E}_{3/8}(0)e^{-3\tau/4}$. Multiplying by $e^{\tau/2}$ and integrating yields $\mathcal{E}_{1/4}(G^\nu(\tau)) \le (\mathcal{E}_{1/4}(0) + 3\nu\mathcal{E}_{3/8}(0))e^{-\tau/2}$; sending $\nu \to 0^+$ recovers the exact decay $\mathcal{E}_{1/4}(G(\tau)) \le \mathcal{E}_{1/4}(0)e^{-\tau/2}$ by weak lower semicontinuity (hence $\sqrt{\mathcal{E}_{1/4}(G(\tau))} + \mathcal{B}(G(\tau)) \le \frac{M_{1/4}}{2}\varepsilon_{0,1/4}$ with $M_{1/4} := 2(1 + \sqrt{2}K)$). Finally, running the Step~4 difference estimate for $W = G^{\nu_1} - G^{\nu_2}$ in $L^2_{1/4}\cap L^2_{5/8}$ (using Theorem~\ref{thm:sobolev_coerc}(1) at $\sigma = \frac{1}{4}$ and $|\nu_i\langle(\partial_z^2-1)G^{\nu_i}, W\rangle_{L^2_{1/2}}| \le C\nu_i\mathcal{E}_{3/8}(0)e^{-3\tau/4}$) proves $G^\nu \to G$ strongly in $C([0,\infty); H^1_{1/4}(\mathbb{R})\cap H^2_{5/8}(\mathbb{R}))$ with $G \in C_w([0,\infty); H^2_{1/4}(\mathbb{R})\cap H^3_{5/8}(\mathbb{R}))$.
+
+\section*{Declarations}
+\paragraph{Data and Code Availability.}
+All numerical verification scripts (including the Table~\ref{tab:spec_conv} mesh-refinement reproducer \path{validate/gclm_spec_conv_table.py}), figure generators, and the auxiliary Lean~4 verification script for the scalar inequalities are archived under the MIT \texttt{LICENSE} at tagged release \texttt{v1.0.0} (\url{https://github.com/Brsanch/gclm-singular-stability/releases/tag/v1.0.0}).
+
+\paragraph{Funding.}
+This research received no external funding.
+
+\paragraph{Declaration of competing interest.}
+The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the author used large language models (Anthropic Claude and Google Gemini) to assist with proof drafting, numerical script development, and manuscript editing. After using these tools, the author re-derived, checked, and edited the content as needed and takes full responsibility for the content of the published article.
+
+\begin{thebibliography}{28}
+\bibitem{ConstantinLaxMajda1985}
+P.~Constantin, P.~D.~Lax, and A.~Majda,
+\emph{A simple one-dimensional model for the three-dimensional vorticity equation},
+Comm.\ Pure Appl.\ Math.\ \textbf{38} (1985), no.~6, 715--724.
+
+\bibitem{DeGregorio1990}
+S.~De~Gregorio,
+\emph{On a one-dimensional model for the three-dimensional vorticity equation},
+J.\ Stat.\ Phys.\ \textbf{59} (1990), no.~5--6, 1251--1263.
+
+\bibitem{DeGregorio1996}
+S.~De~Gregorio,
+\emph{A partial differential equation arising in a 1D model for the 3D vorticity equation},
+Math.\ Methods Appl.\ Sci.\ \textbf{19} (1996), no.~15, 1233--1255.
+
+\bibitem{OkamotoSakajoWunsch2008}
+H.~Okamoto, T.~Sakajo, and M.~Wunsch,
+\emph{On a generalization of the Constantin--Lax--Majda equation},
+Nonlinearity \textbf{21} (2008), no.~10, 2447--2461.
+
+\bibitem{CordobaCordobaFontelos2005}
+A.~C{\'o}rdoba, D.~C{\'o}rdoba, and M.~A.~Fontelos,
+\emph{Formation of singularities for a transport equation with nonlocal velocity},
+Ann.\ of Math.\ (2) \textbf{162} (2005), no.~3, 1377--1389.
+
+\bibitem{CastroCordoba2010}
+A.~Castro and D.~C{\'o}rdoba,
+\emph{Infinite energy solutions of the surface quasi-geostrophic equation},
+Adv.\ Math.\ \textbf{225} (2010), no.~4, 1820--1829.
+
+\bibitem{LuoHou2014PNAS}
+G.~Luo and T.~Y.~Hou,
+\emph{Potentially singular solutions of the 3D axisymmetric Euler equations},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{111} (2014), no.~36, 12968--12973.
+
+\bibitem{LuoHou2014MMS}
+G.~Luo and T.~Y.~Hou,
+\emph{Toward the finite-time blowup of the 3D axisymmetric Euler equations: a numerical investigation},
+Multiscale Model.\ Simul.\ \textbf{12} (2014), no.~4, 1722--1776.
+
+\bibitem{ChoiKiselevYao2015}
+K.~Choi, A.~Kiselev, and Y.~Yao,
+\emph{Finite time blow up for a 1D model of 2D Boussinesq system},
+Comm.\ Math.\ Phys.\ \textbf{334} (2015), no.~3, 1667--1679.
+
+\bibitem{ChoiHouKiselevLuoSverakYao2017}
+K.~Choi, T.~Y.~Hou, A.~Kiselev, G.~Luo, V.~{\v{S}}ver{\'a}k, and Y.~Yao,
+\emph{On the finite-time blowup of a one-dimensional model for the three-dimensional axisymmetric Euler equations},
+Comm.\ Pure Appl.\ Math.\ \textbf{70} (2017), no.~11, 2218--2243.
+
+\bibitem{ChenHouHuang2022HL}
+J.~Chen, T.~Y.~Hou, and D.~Huang,
+\emph{Asymptotically self-similar blowup of the Hou--Luo model for the 3D Euler equations},
+Ann.\ PDE \textbf{8} (2022), no.~2, art.~24.
+
+\bibitem{HuangQinWangWei2025}
+D.~Huang, X.~Qin, X.~Wang, and D.~Wei,
+\emph{Exact self-similar finite-time blowup of the Hou--Luo model with smooth profiles},
+Comm.\ Math.\ Phys.\ \textbf{406} (2025), no.~10, art.~243.
+
+\bibitem{JiaStewartSverak2019}
+H.~Jia, S.~Stewart, and V.~{\v{S}}ver{\'a}k,
+\emph{On the De Gregorio modification of the Constantin--Lax--Majda model},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{231} (2019), no.~2, 1269--1304.
+
+\bibitem{Chen2020gCLMdiss}
+J.~Chen,
+\emph{Singularity formation and global well-posedness for the generalized Constantin--Lax--Majda equation with dissipation},
+Nonlinearity \textbf{33} (2020), no.~5, 2502--2532.
+
+\bibitem{LeiLiuRen2020}
+Z.~Lei, J.~Liu, and X.~Ren,
+\emph{On the Constantin--Lax--Majda model with convection},
+Comm.\ Math.\ Phys.\ \textbf{375} (2020), no.~1, 765--783.
+
+\bibitem{ElgindiJeong2020}
+T.~M.~Elgindi and I.-J.~Jeong,
+\emph{On the effects of advection and vortex stretching},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{235} (2020), no.~3, 1763--1817.
+
+\bibitem{Elgindi2021}
+T.~M.~Elgindi,
+\emph{Finite-time singularity formation for $C^{1,\alpha}$ solutions to the incompressible Euler equations on $\mathbb{R}^3$},
+Ann.\ of Math.\ (2) \textbf{194} (2021), no.~3, 647--727.
+
+\bibitem{ChenHouHuang2021DG}
+J.~Chen, T.~Y.~Hou, and D.~Huang,
+\emph{On the finite time blowup of the De Gregorio model for the 3D Euler equations},
+Comm.\ Pure Appl.\ Math.\ \textbf{74} (2021), no.~6, 1282--1350.
+
+\bibitem{LushnikovSilantyevSiegel2021}
+P.~M.~Lushnikov, D.~A.~Silantyev, and M.~Siegel,
+\emph{Collapse versus blow-up and global existence in the generalized Constantin--Lax--Majda equation},
+J.\ Nonlinear Sci.\ \textbf{31} (2021), no.~5, 82.
+
+\bibitem{HuangQinWangWei2024}
+D.~Huang, X.~Qin, X.~Wang, and D.~Wei,
+\emph{Self-similar finite-time blowups with smooth profiles of the generalized Constantin--Lax--Majda model},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{248} (2024), no.~2, art.~22.
+
+\bibitem{Xu2026spectral}
+J.~Xu,
+\emph{The spectral picture of self-similar collapse in the Constantin--Lax--Majda equation},
+\texttt{arXiv:2607.19762} (2026).
+
+\bibitem{Xu2026essential}
+J.~Xu,
+\emph{Edmunds--Evans essential spectra of the generalized Constantin--Lax--Majda linearization},
+\texttt{arXiv:2609.13220} (2026).
+
+\bibitem{ChenHuangLi2026}
+B.~Chen, D.~Huang, and X.~Li,
+\emph{Novel self-similar finite-time blowups with singular profiles of the 1D Hou--Luo model and the 2D Boussinesq equations: a numerical investigation},
+\texttt{arXiv:2604.01868} (2026).
+
+\bibitem{HuangTongWang2026}
+D.~Huang, J.~Tong, and X.~Wang,
+\emph{Self-similar finite-time blowups with singular profiles of the generalized Constantin--Lax--Majda model: theoretical and numerical investigations},
+Nonlinearity \textbf{39} (2026), no.~9, 095005 (\texttt{arXiv:2603.25104}).
+
+\bibitem{Sanchez2026HL}
+B.~Sanchez,
+\emph{Stability spectra and nonlinear co-moving bootstrap for the singular self-similar profile of the 1D Hou--Luo model},
+preprint (2026).
+
+\bibitem{Lions1969}
+J.-L.~Lions,
+\emph{Quelques m{\'e}thodes de r{\'e}solution des probl{\`e}mes aux limites non lin{\'e}aires},
+Dunod, Paris, 1969.
+
+\bibitem{JiangShu1996}
+G.-S.~Jiang and C.-W.~Shu,
+\emph{Efficient implementation of weighted ENO schemes},
+J.\ Comput.\ Phys.\ \textbf{126} (1996), no.~1, 202--228.
+
+\bibitem{GottliebShuTadmor2001}
+S.~Gottlieb, C.-W.~Shu, and E.~Tadmor,
+\emph{Strong stability-preserving high-order time discretization methods},
+SIAM Rev.\ \textbf{43} (2001), no.~1, 89--112.
+\end{thebibliography}
+
+\end{document}
