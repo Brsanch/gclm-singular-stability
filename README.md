@@ -6,7 +6,7 @@ Companion code, figure-generation scripts, and auxiliary Lean 4 scalar verificat
 
 > **Bryan Sanchez**, *Linear Stability, Exact Mellin Conjugation, and Nonlinear Stability of Singular Self-Similar Profiles in the Generalized Constantin--Lax--Majda Model*, preprint (2026).  
 > Independent Researcher · `bryansanchez.bas@gmail.com` · ORCID [`0009-0000-6080-5407`](https://orcid.org/0009-0000-6080-5407)  
-> Release: [`v1.0.1`](https://github.com/Brsanch/gclm-singular-stability/releases/tag/v1.0.1) · Code license: MIT (`LICENSE`)
+> Release: [`v1.0.1`](https://github.com/Brsanch/gclm-singular-stability/releases/tag/v1.0.1) · Code: MIT (`LICENSE`) · Text and figures: CC BY 4.0 (`LICENSE-TEXT`)
 
 ---
 
@@ -92,7 +92,7 @@ validate/
 lean/
   GclmSingularBackbone.lean                       Auxiliary Lean 4 / Mathlib verification of scalar inequalities
   lakefile.toml  lake-manifest.json  lean-toolchain
-CITATION.cff  .zenodo.json  RELEASE_NOTES.md  SHA256SUMS  LICENSE
+CITATION.cff  .zenodo.json  RELEASE_NOTES.md  SHA256SUMS  LICENSE  LICENSE-TEXT
 ```
 
 Verify file integrity with `shasum -a 256 -c SHA256SUMS`.
@@ -107,4 +107,4 @@ A companion preprint treats the singular self-similar profile of the 1D Hou--Luo
 
 ## License
 
-Code and scripts in this repository are released under the MIT License (see [`LICENSE`](LICENSE)); manuscript text and figures remain copyright Bryan Sanchez (2026).
+Code and scripts (`src/`, `validate/`, `paper/scripts/`, `lean/`) are released under the MIT License (see [`LICENSE`](LICENSE)). The manuscript text and figures (`paper/*.tex`, `paper/*.pdf`, `paper/figures_gclm/`) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see [`LICENSE-TEXT`](LICENSE-TEXT)). © 2026 Bryan Sanchez.

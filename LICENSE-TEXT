@@ -1,0 +1,15 @@
+Manuscript text and figures license
+
+Copyright (c) 2026 Bryan Sanchez
+
+The manuscript (paper/stability_spectra_singular_gclm.tex and
+paper/stability_spectra_singular_gclm.pdf) and the figures in
+paper/figures_gclm/ are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+SPDX-License-Identifier: CC-BY-4.0
+Summary: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+All code and scripts in this repository (src/, validate/, paper/scripts/,
+lean/) are licensed under the MIT License; see LICENSE.
