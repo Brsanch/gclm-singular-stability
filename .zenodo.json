@@ -1,0 +1,36 @@
+{
+  "title": "Linear Stability, Exact Mellin Conjugation, and Nonlinear Stability of Singular Self-Similar Profiles in the Generalized Constantin-Lax-Majda Model",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Preprint. Not peer reviewed. Manuscript (PDF and LaTeX source), companion code, figure-generation scripts, and auxiliary Lean 4 scalar verification. For the generalized Constantin-Lax-Majda equation with a < 0, the paper studies singular half-line self-similar profiles: the Huang-Tong-Wang family (Branch I) and a second exact family (Branch II) that crosses it transcritically at a = -1. It gives an exact two-Gamma Mellin conjugation of the Branch II edge-pinning linearization, weighted Sobolev coercivity and small-data nonlinear stability within the fixed edge-exponent perturbation class, weighted H^1 coercivity for Branch I on [-1, 0), and numerical spectra and dynamic-rescaling simulations of branch selection.",
+  "creators": [
+    {
+      "name": "Sanchez, Bryan",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0000-6080-5407"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "publication_date": "2026-11-29",
+  "keywords": [
+    "generalized Constantin-Lax-Majda model",
+    "singular self-similar blowup",
+    "linear stability spectrum",
+    "Mellin transform",
+    "weighted Sobolev coercivity",
+    "nonlinear stability"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/Brsanch/gclm-singular-stability",
+      "scheme": "url"
+    },
+    {
+      "relation": "references",
+      "identifier": "arXiv:2603.25104",
+      "scheme": "arxiv"
+    }
+  ]
+}
