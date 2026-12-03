@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or manuscript, please cite it using the metadata below."
 type: software
 title: "gclm-singular-stability: Linear Stability, Exact Mellin Conjugation, and Nonlinear Stability of Singular Self-Similar Profiles in the Generalized Constantin-Lax-Majda Model"
-abstract: "Preprint. Not peer reviewed. Manuscript, companion code, figure-generation scripts, and auxiliary Lean 4 scalar verification for linear stability spectra, exact two-Gamma Mellin conjugation, and weighted Sobolev nonlinear stability of singular self-similar profiles of the generalized Constantin-Lax-Majda model."
+abstract: "Preprint. Manuscript, companion code, figure-generation scripts, and auxiliary Lean 4 scalar verification for linear stability spectra, exact two-Gamma Mellin conjugation, and weighted Sobolev nonlinear stability of singular self-similar profiles of the generalized Constantin-Lax-Majda model."
 authors:
   - family-names: Sanchez
     given-names: Bryan
@@ -10,6 +10,14 @@ authors:
     affiliation: "Independent Researcher"
 version: "1.0.1"
 date-released: "2026-11-29"
+doi: "10.5281/zenodo.24791594"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24791594"
+    description: "Concept DOI (always the latest version)"
+  - type: doi
+    value: "10.5281/zenodo.24791595"
+    description: "Version DOI for v1.0.3"
 license:
   - MIT
   - CC-BY-4.0
@@ -29,5 +37,6 @@ preferred-citation:
       given-names: Bryan
       orcid: "https://orcid.org/0009-0000-6080-5407"
   year: 2026
-  notes: "Preprint. Not peer reviewed."
+  notes: "Preprint."
+  doi: "10.5281/zenodo.24791594"
   url: "https://github.com/Brsanch/gclm-singular-stability"

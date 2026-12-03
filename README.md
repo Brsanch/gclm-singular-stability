@@ -1,12 +1,15 @@
 # Singular Self-Similar Profiles of the Generalized Constantin--Lax--Majda Model
 
-**Preprint. Not peer reviewed.**
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24791594.svg)](https://doi.org/10.5281/zenodo.24791594)
+
+**Preprint.**
 
 Companion code, figure-generation scripts, and auxiliary Lean 4 scalar verification for:
 
 > **Bryan Sanchez**, *Linear Stability, Exact Mellin Conjugation, and Nonlinear Stability of Singular Self-Similar Profiles in the Generalized Constantin--Lax--Majda Model*, preprint (2026).  
 > Independent Researcher · `bryansanchez.bas@gmail.com` · ORCID [`0009-0000-6080-5407`](https://orcid.org/0009-0000-6080-5407)  
-> Release: [`v1.0.1`](https://github.com/Brsanch/gclm-singular-stability/releases/tag/v1.0.1) · Code: MIT (`LICENSE`) · Text and figures: CC BY 4.0 (`LICENSE-TEXT`)
+> Release: [`v1.0.1`](https://github.com/Brsanch/gclm-singular-stability/releases/tag/v1.0.1) · Code: MIT (`LICENSE`) · Text and figures: CC BY 4.0 (`LICENSE-TEXT`)  
+> DOI: [10.5281/zenodo.24791594](https://doi.org/10.5281/zenodo.24791594) (concept, always the latest version); this version [10.5281/zenodo.24791595](https://doi.org/10.5281/zenodo.24791595) (v1.0.3)
 
 ---
 

@@ -1,6 +1,6 @@
 # Release notes: v1.0.1
 
-**Preprint. Not peer reviewed.**
+**Preprint.**
 
 ## Contents
 - Manuscript (PDF and LaTeX source), with the status label as a title footnote.
